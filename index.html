@@ -64,10 +64,10 @@
     overflow-y:auto; transition:opacity 1.1s ease 0.3s, visibility 1.1s ease 0.3s; }
   #gate.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
 
-  .gate-video{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:-1; transition:opacity 1.6s ease; }
+  .gate-video{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:-1; transition:opacity 1.6s ease; pointer-events:none; }
   .gate-video.ready{ opacity:0.26; }
   .gate-scrim{ position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 50% 30%, rgba(255,233,204,0.62) 0%, rgba(255,243,226,0.8) 65%, rgba(255,243,226,0.88) 100%); }
-  .hub-video{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:-1; transition:opacity 1.6s ease; }
+  .hub-video{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:-1; transition:opacity 1.6s ease; pointer-events:none; }
   .hub-video.ready{ opacity:0.14; }
 
   .gate-crest{ font-size:0.66rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:42px; opacity:0; transform:translateY(-6px); transition:opacity 0.8s ease, transform 0.8s ease; }
@@ -643,7 +643,7 @@
     path.setAttribute('data-after', nodes[n].id);
     pathSvg.appendChild(path);
   }
-  // prep each segment for a hand-drawn reveal...
+
   document.querySelectorAll('.path-seg').forEach(function(seg){
     var len = seg.getTotalLength();
     var afterId = seg.getAttribute('data-after');
@@ -957,7 +957,7 @@
       origLeft = rect.left; origTop = rect.top;
       offsetX = e.clientX - rect.left;
       offsetY = e.clientY - rect.top;
-     
+    
       if(stamp.parentElement !== overlay){
         overlay.appendChild(stamp);
         stamp.style.zIndex = '50';
@@ -1343,7 +1343,7 @@
   }
 
   /* ---------- 6. MENSAJE: connect dots ---------- */
-  var dotPositions = [ {x:130,y:20},{x:230,y:70},{x:190,y:170},{x:70,y:170},{x:30,y:70} ]; 
+  var dotPositions = [ {x:130,y:20},{x:230,y:70},{x:190,y:170},{x:70,y:170},{x:30,y:70} ];
   builders.mensaje = function(){
     if(completed.mensaje){
       panelHeader('Desde mi corazón', 'Un mensaje solo para ti');
@@ -1529,7 +1529,6 @@
       }, 500);
     });
     if(!alreadyDone){
-
     }
   }
 
@@ -1543,6 +1542,18 @@
     vid.addEventListener('playing', show);
     vid.addEventListener('error', function(){ vid.style.display='none'; }, true);
     setTimeout(function(){ if(vid.readyState >= 2) show(); }, 900);
+    var playPromise = vid.play();
+    if(playPromise && playPromise.catch){
+      playPromise.catch(function(){
+        function retry(){
+          vid.play().catch(function(){});
+          document.removeEventListener('touchstart', retry);
+          document.removeEventListener('click', retry);
+        }
+        document.addEventListener('touchstart', retry, {once:true});
+        document.addEventListener('click', retry, {once:true});
+      });
+    }
   }
   armVideo(gateVideo);
   var hubVideo = document.getElementById('hub-video');
@@ -1678,8 +1689,8 @@
   var roseWrap = document.getElementById('rose-wrap');
   roseWrap.addEventListener('click', function(){
     if(roseWrap.classList.contains('bloom')){
-      
-      goToHub();
+
+        goToHub();
       return;
     }
     roseWrap.classList.add('bloom');
@@ -1715,5 +1726,5 @@
 })();
 </script>
 
-    </body>
-  </html>
+</body>
+</html>
