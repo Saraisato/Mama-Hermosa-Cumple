@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Feliz Cumpleaños, Mamá Hermosa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Petit+Formal+Script&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+  :root{
+    --champagne:#FFF3E2;
+    --paper:#FFFAF2;
+    --ink:#4A2A1D;
+    --ink-soft:#7A5744;
+    --gold:#E3A63E;
+    --gold-bright:#F4C468;
+    --amber:#F0973F;
+    --orange:#F2793B;
+    --coral:#F2597A;
+    --pink:#F6A8C4;
+    --deep:#B33F5E;
+    --green:#8AA05B;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body{ min-height:100%; }
+  html{ scrollbar-width:thin; scrollbar-color: var(--gold-bright) var(--champagne); }
+  ::-webkit-scrollbar{ width:11px; }
+  ::-webkit-scrollbar-track{ background:var(--champagne); }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(var(--gold-bright), var(--coral)); border-radius:10px; border:2px solid var(--champagne); }
+  ::-webkit-scrollbar-thumb:hover{ background:linear-gradient(var(--orange), var(--deep)); }
+  body{ background:var(--champagne); color:var(--ink); font-family:'Nunito Sans', sans-serif; position:relative; overflow-x:hidden; }
+  .display{ font-family:'Cormorant Garamond', serif; }
+  .script{ font-family:'Petit Formal Script', cursive; }
+  button{ font-family:inherit; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  .wash{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .blob{ position:absolute; border-radius:50%; filter:blur(70px); opacity:0.32; animation:drift 14s ease-in-out infinite; }
+  @keyframes drift{ 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(20px,-16px);} }
+  #blob1{ background:var(--orange); width:300px; height:300px; top:-60px; left:-60px; }
+  #blob2{ background:var(--coral); width:260px; height:260px; top:30%; right:-80px; animation-delay:2s; }
+  #blob3{ background:var(--gold-bright); width:280px; height:280px; bottom:-60px; left:10%; animation-delay:4s; }
+  #blob4{ background:var(--pink); width:220px; height:220px; bottom:20%; right:5%; animation-delay:1s; }
+
+  #sparkles{ position:fixed; inset:0; z-index:1; pointer-events:none; }
+  .spark{ position:absolute; border-radius:50%; animation:twinkle 2.6s ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{ opacity:0.15; transform:scale(0.7);} 50%{ opacity:0.95; transform:scale(1.2);} }
+  .floaty{ position:absolute; opacity:0; animation:floatUp 7s ease-in infinite; }
+  @keyframes floatUp{ 0%{ opacity:0; transform:translateY(0) scale(0.8) rotate(0deg);} 15%{ opacity:0.75;} 85%{ opacity:0.4;} 100%{ opacity:0; transform:translateY(-75vh) scale(1.1) rotate(40deg);} }
+
+  /* ===== animated text ===== */
+  .rv-word{ display:inline-block; opacity:0; transform:translateY(0.4em) rotate(2deg); filter:blur(3px); transition:opacity 0.55s ease, transform 0.55s cubic-bezier(.2,.8,.3,1.2), filter 0.55s ease; }
+  .rv-word.in{ opacity:1; transform:translateY(0) rotate(0deg); filter:blur(0); }
+  .rv-letter{ display:inline-block; opacity:0; transform:translateY(0.5em) scale(0.6); transition:opacity 0.4s ease, transform 0.4s cubic-bezier(.34,1.6,.5,1); }
+  .rv-letter.in{ opacity:1; transform:translateY(0) scale(1); }
+
+  /* ===== GATE ===== */
+  #gate{ position:fixed; inset:0; z-index:100; background:radial-gradient(circle at 50% 30%, #FFE9CC 0%, var(--champagne) 78%);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; padding:76px 22px 34px;
+    overflow-y:auto; transition:opacity 1.1s ease 0.3s, visibility 1.1s ease 0.3s; }
+  #gate.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .gate-video{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:-1; transition:opacity 1.6s ease; }
+  .gate-video.ready{ opacity:0.26; }
+  .gate-scrim{ position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 50% 30%, rgba(255,233,204,0.62) 0%, rgba(255,243,226,0.8) 65%, rgba(255,243,226,0.88) 100%); }
+  .hub-video{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:-1; transition:opacity 1.6s ease; }
+  .hub-video.ready{ opacity:0.14; }
+
+  .gate-crest{ font-size:0.66rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:42px; opacity:0; transform:translateY(-6px); transition:opacity 0.8s ease, transform 0.8s ease; }
+  .gate-crest.in{ opacity:1; transform:translateY(0); }
+
+  .queen-photo-wrap{ position:relative; width:132px; height:132px; margin:0 auto 20px; opacity:0; transform:scale(0.85) translateY(-8px); transition:opacity 0.9s ease, transform 0.9s cubic-bezier(.34,1.1,.4,1); }
+  .queen-photo-wrap.in{ opacity:1; transform:scale(1) translateY(0); }
+  .crown-icon{ position:absolute; top:-30px; left:50%; transform:translateX(-50%) rotate(-6deg); width:48px; height:31px; z-index:3; filter:drop-shadow(0 4px 8px rgba(227,166,62,0.45)); animation:crownFloat 3.2s ease-in-out infinite; }
+  @keyframes crownFloat{ 0%,100%{ transform:translateX(-50%) rotate(-6deg) translateY(0);} 50%{ transform:translateX(-50%) rotate(-3deg) translateY(-4px);} }
+  .photo-halo{ position:absolute; inset:-22px; border-radius:50%; background:radial-gradient(circle, rgba(244,196,104,0.45) 0%, rgba(244,196,104,0) 72%); animation:haloBreathe 3.4s ease-in-out infinite; pointer-events:none; }
+  @keyframes haloBreathe{ 0%,100%{ opacity:0.6; transform:scale(1);} 50%{ opacity:1; transform:scale(1.08);} }
+  .photo-ring{ position:absolute; inset:0; border-radius:50%; border:3px solid var(--gold-bright); box-shadow:0 0 0 6px rgba(244,196,104,0.18); pointer-events:none; }
+  .photo-placeholder-round{ position:absolute; inset:8px; border-radius:50%; border:2px dashed var(--gold); background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--gold); text-align:center; overflow:hidden; }
+  .photo-placeholder-round svg{ width:26px; height:26px; opacity:0.7; flex-shrink:0; }
+  .photo-placeholder-round span{ font-size:0.6rem; color:var(--ink-soft); font-weight:700; max-width:80px; line-height:1.25; }
+  .photo-real-round{ position:absolute; inset:8px; border-radius:50%; overflow:hidden; }
+  .photo-real-round img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .royal-card{ position:relative; max-width:380px; width:100%; margin:0 auto 22px; padding:26px 22px 20px; background:var(--paper); border-radius:6px; box-shadow:0 18px 44px rgba(179,63,94,0.2); opacity:0; transform:translateY(14px); transition:opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s; }
+  .royal-card.letter-pulse{ animation:letterPulse 1.1s ease; }
+  @keyframes letterPulse{ 0%{ box-shadow:0 18px 44px rgba(179,63,94,0.2);} 35%{ box-shadow:0 18px 60px rgba(227,166,62,0.65), 0 0 0 6px rgba(244,196,104,0.35);} 100%{ box-shadow:0 18px 44px rgba(179,63,94,0.2);} }
+  .royal-card.in{ opacity:1; transform:translateY(0); }
+  .royal-card::before{ content:''; position:absolute; inset:7px; border:1px solid var(--gold); pointer-events:none; border-radius:2px; }
+  .royal-card::after{ content:''; position:absolute; inset:11px; border:1px dashed var(--gold-bright); pointer-events:none; border-radius:2px; }
+  .wax-seal{ position:absolute; top:-19px; right:22px; width:42px; height:42px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #cf4e6c, var(--deep) 75%); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 16px rgba(179,63,94,0.45); transform:rotate(-9deg); z-index:2; }
+  .wax-seal span{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size:1.15rem; color:#f8d9c8; }
+  .royal-eyebrow{ font-size:0.66rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:12px; text-align:left; }
+  #royal-typewriter{ font-family:'Cormorant Garamond', serif; font-size:1.08rem; line-height:1.8; color:var(--ink); text-align:left; min-height:118px; }
+  #royal-typewriter .rt-line{ display:block; }
+  .rt-cursor{ display:inline-block; width:2px; height:1em; background:var(--deep); margin-left:2px; vertical-align:-0.15em; animation:cursorBlink 0.85s steps(1) infinite; }
+  @keyframes cursorBlink{ 50%{ opacity:0; } }
+  .rt-signature{ font-family:'Petit Formal Script', cursive; font-size:1.35rem; color:var(--coral); text-align:right; margin-top:8px; opacity:0; transition:opacity 0.7s ease; }
+  .rt-signature.show{ opacity:1; }
+
+  .rose-enter{ display:flex; flex-direction:column; align-items:center; opacity:0; transform:translateY(10px); transition:opacity 0.9s ease, transform 0.9s ease; }
+  .rose-enter.show{ opacity:1; transform:translateY(0); }
+  .rose-wrap{ width:150px; height:150px; margin:0 auto 22px; cursor:pointer; position:relative; }
+  .rose-glow{ position:absolute; inset:-30px; border-radius:50%; background:radial-gradient(circle, rgba(244,196,104,0.5) 0%, rgba(244,196,104,0) 70%); animation:roseGlow 2.4s ease-in-out infinite; }
+  @keyframes roseGlow{ 0%,100%{ opacity:0.5; transform:scale(1);} 50%{ opacity:0.9; transform:scale(1.15);} }
+  .rose-petal{ transform-origin:75px 75px; transform:scale(0.3) rotate(0deg); transition:transform 0.9s cubic-bezier(.34,1.2,.4,1); }
+  .rose-wrap.bloom .rose-petal{ transform:scale(1) rotate(0deg); }
+  .rose-wrap.bloom .rp1{ transition-delay:0s; } .rose-wrap.bloom .rp2{ transition-delay:0.08s; }
+  .rose-wrap.bloom .rp3{ transition-delay:0.16s; } .rose-wrap.bloom .rp4{ transition-delay:0.24s; }
+  .rose-wrap.bloom .rp5{ transition-delay:0.32s; } .rose-wrap.bloom .rp6{ transition-delay:0.4s; }
+  #gate-invite-text{ font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:12px; }
+  #gate h1{ font-size:clamp(1.5rem,5vw,2.1rem); font-weight:500; color:var(--deep); margin-bottom:12px; max-width:380px; line-height:1.25; }
+  #gate p{ font-size:0.9rem; color:var(--ink-soft); max-width:340px; line-height:1.6; }
+  #gate-hint{ margin-top:22px; font-size:0.76rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-weight:700; animation:hintPulse 1.8s ease-in-out infinite; }
+  @keyframes hintPulse{ 0%,100%{ opacity:0.5;} 50%{ opacity:1;} }
+
+  .light-burst{ position:fixed; inset:0; z-index:99; pointer-events:none; opacity:0; }
+  .light-burst.fire{ animation:burstOut 1.1s ease-out forwards; }
+  @keyframes burstOut{ 0%{ opacity:0; } 15%{ opacity:1; } 100%{ opacity:0; } }
+  .light-burst::after{ content:''; position:absolute; top:50%; left:50%; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%;
+    background:radial-gradient(circle, rgba(244,196,104,0.95) 0%, rgba(244,196,104,0) 70%); }
+  .light-burst.fire::after{ animation:burstScale 1.1s ease-out forwards; }
+  @keyframes burstScale{ 0%{ transform:scale(1);} 100%{ transform:scale(40);} }
+
+  /* ===== HUB ===== */
+  #hub{ position:relative; z-index:10; opacity:0; transition:opacity 1s ease 0.2s; padding:26px 16px 60px; min-height:100vh; }
+  #hub.show{ opacity:1; }
+  .hub-head{ text-align:center; max-width:460px; margin:0 auto 20px; background:rgba(255,250,242,0.72); backdrop-filter:blur(8px); border-radius:22px; padding:26px 22px 22px; box-shadow:0 14px 34px rgba(179,63,94,0.14); border:1px solid rgba(227,166,62,0.28); }
+  .hub-eyebrow{ font-size:0.76rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:10px; }
+  .hub-title{ font-size:clamp(2rem,7.5vw,2.7rem); font-weight:600; color:var(--deep); margin-bottom:10px; min-height:1.2em; }
+  .hub-title .rt-cursor{ background:var(--deep); }
+  .hub-sub{ font-size:0.92rem; color:var(--ink-soft); line-height:1.65; font-weight:600; }
+  .hub-progress-wrap{ max-width:280px; margin:16px auto 4px; }
+  .hub-progress-track{ height:8px; border-radius:8px; background:rgba(179,63,94,0.14); overflow:hidden; }
+  .hub-progress-fill{ height:100%; border-radius:8px; background:linear-gradient(90deg, var(--gold-bright), var(--coral)); width:0%; transition:width 0.7s cubic-bezier(.34,1.1,.4,1); }
+  .hub-progress-text{ text-align:center; font-size:0.72rem; font-weight:700; color:var(--deep); margin-top:6px; letter-spacing:0.04em; }
+
+  .keepsake-shelf{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:16px; max-width:340px; margin-left:auto; margin-right:auto; }
+  .keepsake-token{ width:34px; height:34px; border-radius:50%; background:var(--paper); border:1.5px dashed rgba(179,63,94,0.3); display:flex; align-items:center; justify-content:center; opacity:0.55; transition:opacity 0.4s ease, transform 0.4s cubic-bezier(.34,1.5,.5,1), border-color 0.4s ease, background 0.4s ease; }
+  .keepsake-token svg{ width:16px; height:16px; opacity:0.35; }
+  .keepsake-token.filled{ opacity:1; border-style:solid; border-color:var(--gold); background:linear-gradient(150deg, var(--gold-bright), var(--orange)); transform:scale(1.12); box-shadow:0 6px 14px rgba(242,121,59,0.35); }
+  .keepsake-token.filled svg{ opacity:1; }
+  .keepsake-token.pop{ animation:tokenPop 0.6s cubic-bezier(.34,1.6,.5,1); }
+  @keyframes tokenPop{ 0%{ transform:scale(1.12);} 40%{ transform:scale(1.5) rotate(-6deg);} 100%{ transform:scale(1.12) rotate(0);} }
+
+  .node-spark{ position:fixed; z-index:220; pointer-events:none; border-radius:50%; }
+
+  .hub-map{ position:relative; width:100%; max-width:380px; aspect-ratio:320/1150; margin:14px auto 0; }
+  .hub-nav-row{ display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap; margin-top:16px; }
+  .reset-link{ display:block; background:none; border:none; font-family:'Nunito Sans', sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; color:var(--ink-soft); opacity:0.65; cursor:pointer; padding:10px 12px; transition:opacity 0.2s ease; }
+  .reset-link:hover{ opacity:1; }
+  .hub-map svg.path-svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .path-seg{ fill:none; stroke:rgba(179,63,94,0.18); stroke-width:3; stroke-linecap:round; stroke-dasharray:6 10; }
+  .path-seg.lit{ stroke:var(--gold-bright); stroke-dasharray:1000; stroke-dashoffset:0; opacity:1; transition:stroke 0.6s ease; animation:none; }
+
+  .node{ position:absolute; transform:translate(-50%,-50%); display:block; background:none; border:none; cursor:pointer; width:60px; height:60px; overflow:visible; }
+  .node-sway{ animation:nodeSway 3.6s ease-in-out infinite; }
+  @keyframes nodeSway{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-4px) rotate(-2.5deg);} }
+  .node-circle{ width:60px; height:60px; border-radius:50%; background:var(--paper); border:2px solid rgba(179,63,94,0.25); display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 8px 18px rgba(179,63,94,0.14); transition:transform 0.25s cubic-bezier(.34,1.5,.5,1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
+  .node:active .node-circle{ transform:scale(0.92); }
+  .node-circle svg{ width:34px; height:34px; }
+  .node.locked .node-circle{ background:rgba(255,250,242,0.7); opacity:0.85; }
+  .node.locked .node-icon{ opacity:0.25; }
+  .node.unlocked .node-circle{ background:linear-gradient(150deg, var(--gold-bright), var(--orange)); border-color:var(--gold); box-shadow:0 10px 22px rgba(242,121,59,0.35); animation:nodePulse 2.6s ease-in-out infinite; }
+  @keyframes nodePulse{ 0%,100%{ box-shadow:0 10px 22px rgba(242,121,59,0.35);} 50%{ box-shadow:0 10px 30px rgba(242,121,59,0.55);} }
+  .node-lock{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .node-lock svg{ width:18px; height:18px; opacity:0.55; }
+  .node.unlocked .node-lock{ display:none; }
+  .node-label{ position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:8px; width:80px; font-size:0.66rem; font-weight:700; color:var(--ink-soft); text-align:center; line-height:1.2; pointer-events:none; }
+  .node.unlocked .node-label{ color:var(--deep); }
+  .node.final{ width:74px; height:74px; }
+  .node.final .node-circle{ width:74px; height:74px; }
+  .node.final .node-circle svg{ width:40px; height:40px; }
+  .node-ring{ position:absolute; inset:-6px; border-radius:50%; border:2px dashed var(--gold-bright); opacity:0; animation:ringSpin 10s linear infinite; }
+  .node.unlocked .node-ring{ opacity:0.7; }
+  @keyframes ringSpin{ to{ transform:rotate(360deg); } }
+  .node-shake{ animation:shakeX 0.5s ease; }
+  @keyframes shakeX{ 0%,100%{ transform:translate(-50%,-50%);} 20%{ transform:translate(calc(-50% - 6px),-50%);} 40%{ transform:translate(calc(-50% + 6px),-50%);} 60%{ transform:translate(calc(-50% - 4px),-50%);} 80%{ transform:translate(calc(-50% + 4px),-50%);} }
+  .node.bloom-pop .node-circle{ animation:bloomPop 0.7s cubic-bezier(.34,1.6,.5,1); }
+  @keyframes bloomPop{ 0%{ transform:scale(1);} 45%{ transform:scale(1.35) rotate(-4deg);} 70%{ transform:scale(0.92) rotate(2deg);} 100%{ transform:scale(1) rotate(0);} }
+
+  .hub-toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); background:var(--deep); color:#fff; font-size:0.8rem; font-weight:600; padding:11px 18px; border-radius:30px; box-shadow:0 10px 24px rgba(0,0,0,0.2); z-index:200; opacity:0; transition:opacity 0.35s ease, transform 0.35s ease; pointer-events:none; max-width:86vw; text-align:center; }
+
+  #grand-finale{ position:fixed; inset:0; z-index:400; background:radial-gradient(circle at 50% 30%, #FFEFD8 0%, var(--champagne) 75%); display:flex; align-items:center; justify-content:center; padding:34px 22px; opacity:0; visibility:hidden; transition:opacity 0.8s ease, visibility 0.8s ease; overflow-y:auto; }
+  #grand-finale.show{ opacity:1; visibility:visible; }
+  .finale-inner{ max-width:520px; text-align:center; margin:auto; }
+  .finale-eyebrow{ font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:18px; opacity:0; transform:translateY(-6px); transition:opacity 0.8s ease, transform 0.8s ease; }
+  #grand-finale.show .finale-eyebrow{ opacity:1; transform:translateY(0); }
+  .finale-big{ font-size:clamp(2.4rem,9vw,3.6rem); font-weight:600; line-height:1.1;
+    background:linear-gradient(100deg, var(--deep) 10%, var(--gold-bright) 35%, var(--coral) 55%, var(--orange) 75%, var(--deep) 95%);
+    background-size:250% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shimmerMove 6s linear infinite; }
+  .finale-script{ display:block; font-size:clamp(1.6rem,6vw,2.3rem); color:var(--coral); margin:6px 0 26px; opacity:0; transition:opacity 0.8s ease 0.2s; }
+  #grand-finale.show .finale-script{ opacity:1; }
+  .finale-line{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(1rem,3.2vw,1.2rem); color:var(--ink); line-height:1.65; margin-bottom:16px; }
+  .finale-signature{ margin-top:10px; font-size:0.9rem; color:var(--ink-soft); font-weight:700; }
+  .finale-close{ margin-top:30px; font-weight:700; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; color:#fff; background:linear-gradient(135deg, var(--coral), var(--deep)); border:none; padding:13px 26px; border-radius:30px; cursor:pointer; box-shadow:0 10px 22px rgba(179,63,94,0.3); }
+  .hub-toast.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* ===== PANEL OVERLAY ===== */
+  #panel-overlay{ position:fixed; inset:0; z-index:150; background:rgba(74,42,29,0.42); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.35s ease; padding:24px 0; }
+  #panel-overlay.show{ opacity:1; pointer-events:auto; }
+  .panel-card{ background:var(--paper); width:calc(100% - 32px); max-width:520px; max-height:88vh; overflow-y:auto; overflow-x:hidden; border-radius:24px; padding:30px 22px 40px; position:relative; transform:translateY(24px) scale(0.97); opacity:0; transition:transform 0.4s cubic-bezier(.2,.8,.3,1), opacity 0.4s ease; box-shadow:0 20px 50px rgba(74,42,29,0.3); }
+  #panel-overlay.show .panel-card{ transform:translateY(0) scale(1); opacity:1; }
+  .panel-close{ position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(179,63,94,0.1); color:var(--deep); font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .panel-eyebrow{ font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:8px; text-align:center; }
+  .panel-title{ font-size:clamp(1.35rem,5vw,1.75rem); font-weight:600; color:var(--deep); margin-bottom:6px; text-align:center; }
+  .panel-sub{ font-size:0.82rem; color:var(--ink-soft); text-align:center; margin-bottom:20px; line-height:1.55; }
+  .panel-done-badge{ display:inline-block; margin:0 auto 14px; font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#fff; background:linear-gradient(135deg, var(--coral), var(--deep)); padding:6px 14px; border-radius:20px; text-align:center; }
+  .badge-wrap{ text-align:center; }
+  .replay-task-btn{ display:block; margin:0 auto 14px; background:none; border:none; font-family:'Nunito Sans', sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; color:var(--coral); opacity:0.8; cursor:pointer; padding:6px 10px; transition:opacity 0.2s ease; }
+  .replay-task-btn:hover{ opacity:1; }
+
+  /* ===== MUSEO: heart hunt ===== */
+  .heart-field{ position:relative; height:190px; border-radius:20px; background:linear-gradient(160deg, #FFE9CC, var(--champagne)); margin-bottom:16px; overflow:hidden; }
+  .heart-btn{ position:absolute; width:40px; height:40px; background:none; border:none; cursor:pointer; transform:translate(-50%,-50%); animation:heartFloat 3s ease-in-out infinite; }
+  .heart-btn svg{ width:100%; height:100%; filter:drop-shadow(0 4px 8px rgba(242,89,122,0.35)); }
+  @keyframes heartFloat{ 0%,100%{ transform:translate(-50%,-50%) translateY(0);} 50%{ transform:translate(-50%,-50%) translateY(-6px);} }
+  .heart-btn.found{ pointer-events:none; }
+  .field-hint{ text-align:center; font-size:0.72rem; color:var(--ink-soft); font-weight:700; letter-spacing:0.04em; margin-bottom:14px; }
+  .card-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:12px; }
+  .reason-card{ border-radius:16px; padding:14px 12px; text-align:center; opacity:0; transform:translateY(16px) scale(0.9); transition:opacity 0.5s ease, transform 0.5s cubic-bezier(.34,1.4,.5,1); background:linear-gradient(150deg, var(--gold-bright), var(--orange)); color:#fff; box-shadow:0 10px 20px rgba(242,121,59,0.28); }
+  .reason-card.in{ opacity:1; transform:translateY(0) scale(1); }
+  .reason-card .rc-label{ font-weight:700; font-size:0.85rem; margin-bottom:5px; }
+  .reason-card .rc-text{ font-size:0.72rem; line-height:1.4; opacity:0.95; }
+
+  /* ===== REPORTE: drag stamp ===== */
+  .stamp-zone-wrap{ position:relative; padding-top:70px; }
+  .drag-stamp{ position:absolute; top:0; left:50%; width:64px; height:64px; margin-left:-32px; border-radius:50%; background:radial-gradient(circle, var(--deep), #8a2e46); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.6rem; font-weight:700; text-align:center; letter-spacing:0.04em; cursor:grab; touch-action:none; box-shadow:0 10px 20px rgba(179,63,94,0.4); z-index:5; user-select:none; }
+  .drag-stamp.placed{ cursor:default; }
+  .report-card{ border-radius:18px; padding:24px 22px; position:relative; background:rgba(255,250,242,0.9); border:1px solid rgba(227,166,62,0.35); box-shadow:0 16px 40px rgba(179,63,94,0.12); }
+  .report-card::before{ content:''; position:absolute; inset:7px; border:1px dashed var(--gold-bright); border-radius:12px; pointer-events:none; }
+  .report-drop{ position:absolute; top:18px; right:18px; width:74px; height:74px; border-radius:50%; border:2px dashed var(--gold); opacity:0.6; }
+  .stamp-static{ position:absolute; top:23px; right:23px; width:64px; height:64px; border-radius:50%; background:radial-gradient(circle, var(--deep), #8a2e46); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.6rem; font-weight:700; text-align:center; letter-spacing:0.04em; box-shadow:0 10px 20px rgba(179,63,94,0.4); transform:rotate(-14deg) scale(1.05); }
+  .report-title{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size:1.2rem; color:var(--deep); margin-bottom:14px; }
+  .report-row{ display:flex; justify-content:space-between; gap:10px; font-size:0.76rem; padding:6px 0; border-bottom:1px dotted rgba(179,63,94,0.2); text-align:left; opacity:0; transform:translateX(-10px); transition:opacity 0.45s ease, transform 0.45s ease; }
+  .report-row.in{ opacity:1; transform:translateX(0); }
+  .report-row span:first-child{ color:var(--ink-soft); font-weight:700; }
+  .report-row span:last-child{ text-align:right; color:var(--ink); }
+  .report-hint{ text-align:center; font-size:0.72rem; color:var(--ink-soft); font-weight:700; margin-bottom:10px; }
+
+  /* ===== GALERIA: scratch ===== */
+  .gallery-wrap{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px 14px; padding:6px 0; }
+  .polaroid{ background:#fff; padding:10px 10px 24px; border-radius:4px; box-shadow:0 10px 24px rgba(179,63,94,0.18); width:118px; }
+  .polaroid:nth-child(1){ transform:rotate(-4deg); } .polaroid:nth-child(2){ transform:rotate(2deg); } .polaroid:nth-child(3){ transform:rotate(-2deg); }
+
+  .timeline-wrap{ position:relative; display:flex; flex-direction:column; align-items:center; gap:26px; padding:16px 0 8px; max-width:320px; margin:0 auto; }
+  .timeline-wrap::before{ content:''; position:absolute; top:6px; bottom:6px; left:50%; width:2px; transform:translateX(-50%);
+    background-image:linear-gradient(var(--gold-bright) 50%, transparent 0%); background-size:2px 12px; background-repeat:repeat-y; opacity:0.55; z-index:0; }
+  .timeline-wrap .polaroid{ position:relative; z-index:1; width:148px; animation:none; }
+  .timeline-wrap .polaroid:nth-child(odd){ transform:translateX(-34px) rotate(-3deg); }
+  .timeline-wrap .polaroid:nth-child(even){ transform:translateX(34px) rotate(3deg); }
+  .timeline-wrap .polaroid.in{ transform:translateX(-34px) rotate(-3deg); }
+  .timeline-wrap .polaroid:nth-child(even).in{ transform:translateX(34px) rotate(3deg); }
+  .scratch-area{ position:relative; width:100%; aspect-ratio:4/5; border-radius:2px; overflow:hidden; }
+  .scratch-photo{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; color:var(--gold); background:var(--paper); border:1.5px dashed var(--gold); }
+  .scratch-photo.has-photo{ border:none; background:none; }
+  .scratch-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .scratch-photo svg{ width:22px; height:22px; opacity:0.7; }
+  .scratch-canvas{ position:absolute; inset:0; touch-action:none; cursor:pointer; }
+  .scratch-canvas.done{ opacity:0; transition:opacity 0.6s ease; pointer-events:none; }
+  .polaroid-cap{ display:block; text-align:center; margin-top:8px; font-family:'Petit Formal Script', cursive; font-size:1rem; color:var(--ink-soft); }
+  .gallery-hint{ text-align:center; font-size:0.72rem; color:var(--ink-soft); font-weight:700; margin-bottom:12px; }
+
+  /* ===== RAMO: watering ===== */
+  .garden{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-bottom:16px; }
+  .flower-unit{ display:flex; flex-direction:column; align-items:center; gap:6px; width:78px; }
+  .flower-hold{ position:relative; width:64px; height:64px; border-radius:50%; background:none; border:none; cursor:pointer; touch-action:none; }
+  .flower-svg{ width:100%; height:100%; }
+  .petal{ transform-origin:center; transform:scale(0.25); transition:transform 0.5s cubic-bezier(.34,1.56,.64,1); }
+  .flower-unit.bloomed .petal{ transform:scale(1); }
+  .water-ring{ position:absolute; inset:-4px; border-radius:50%; }
+  .water-ring circle{ fill:none; stroke:var(--green); stroke-width:4; stroke-linecap:round; transform:rotate(-90deg); transform-origin:center; }
+  .flower-word{ font-size:0.64rem; font-weight:700; color:var(--ink-soft); opacity:0; transition:opacity 0.4s ease; text-align:center; }
+  .flower-unit.bloomed .flower-word{ opacity:1; }
+  .flower-card{ max-width:400px; margin:0 auto 12px; border-radius:16px; padding:12px 18px; opacity:0; transform:translateY(10px); transition:opacity 0.5s ease, transform 0.5s ease; background:rgba(255,250,242,0.85); border:1px solid rgba(227,166,62,0.3); min-height:12px; }
+  .flower-card.show{ opacity:1; transform:translateY(0); }
+  .flower-card .fc-word{ font-family:'Cormorant Garamond', serif; font-size:1.1rem; font-weight:600; color:var(--deep); }
+  .flower-card .fc-phrase{ font-size:0.8rem; color:var(--ink-soft); font-style:italic; }
+  .garden-hint{ text-align:center; font-size:0.72rem; color:var(--ink-soft); font-weight:700; margin-bottom:14px; }
+  #bouquet-final{ width:100%; max-width:280px; margin:8px auto 0; display:block; }
+
+  /* ===== BENDICION: candles ===== */
+  .candle-row{ display:flex; justify-content:center; gap:26px; margin:6px 0 20px; }
+  .candle-unit{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .candle-hold{ background:none; border:none; cursor:pointer; touch-action:none; width:34px; }
+  .candle-body{ width:20px; height:56px; margin:0 auto; background:linear-gradient(180deg, #fff, #fce9d0); border-radius:4px; box-shadow:inset -3px 0 5px rgba(0,0,0,0.06); position:relative; }
+  .candle-flame{ width:12px; height:18px; margin:0 auto -4px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; background:radial-gradient(circle at 50% 70%, #FFE08A, var(--orange) 70%); opacity:0; transform:scale(0.3); transition:opacity 0.3s ease, transform 0.3s ease; animation:flicker 1.4s ease-in-out infinite; }
+  @keyframes flicker{ 0%,100%{ transform:scale(1) rotate(-2deg);} 50%{ transform:scale(1.08) rotate(2deg);} }
+  .candle-unit.lit .candle-flame{ opacity:1; transform:scale(1); }
+  .candle-progress{ width:34px; height:5px; border-radius:4px; background:rgba(179,63,94,0.15); overflow:hidden; }
+  .candle-progress-fill{ height:100%; width:0%; background:var(--orange); transition:width 0.1s linear; }
+  .candle-unit.lit .candle-progress{ opacity:0; }
+  .faith-hint{ text-align:center; font-size:0.72rem; color:var(--ink-soft); font-weight:700; margin-bottom:8px; }
+  #faith-text{ font-family:'Cormorant Garamond', serif; font-size:1.02rem; font-style:italic; color:var(--ink-soft); max-width:460px; margin:0 auto; line-height:1.75; text-align:center; }
+
+  /* ===== MENSAJE: connect dots ===== */
+  .dots-wrap{ position:relative; width:100%; max-width:260px; height:220px; margin:0 auto 16px; overflow:hidden; }
+  .dots-svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .dot-line{ fill:none; stroke:var(--coral); stroke-width:3; stroke-linecap:round; opacity:0; transition:opacity 0.3s ease; }
+  .dot-line.in{ opacity:1; }
+  .dot-btn{ position:absolute; width:34px; height:34px; margin:-17px; border-radius:50%; background:var(--paper); border:2px solid var(--gold); color:var(--deep); font-weight:700; font-size:0.78rem; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 14px rgba(179,63,94,0.15); }
+  .dot-btn.done{ background:linear-gradient(135deg, var(--coral), var(--deep)); color:#fff; border-color:var(--deep); }
+  .dot-btn.wrong{ animation:dotWrong 0.35s ease; }
+  @keyframes dotWrong{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(0.85); background:#f2c4c4; } }
+  .dots-hint{ text-align:center; font-size:0.72rem; color:var(--ink-soft); font-weight:700; margin-bottom:10px; }
+  .voice-card{ border-radius:20px; padding:18px; max-width:400px; margin:0 auto; text-align:center; background:rgba(255,250,242,0.85); border:1px solid rgba(227,166,62,0.3); }
+  .video-frame{ position:relative; width:100%; max-width:280px; margin:0 auto; border-radius:16px; overflow:hidden; box-shadow:0 12px 28px rgba(179,63,94,0.22); border:3px solid var(--paper); outline:2px solid var(--gold-bright); }
+  .video-placeholder{ aspect-ratio:9/16; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:linear-gradient(160deg, #FFE9CC, var(--champagne)); color:var(--gold); padding:20px; }
+  .video-placeholder svg{ width:34px; height:34px; opacity:0.75; }
+  .video-placeholder p{ color:var(--ink-soft); font-size:0.82rem; margin:0; }
+  #video-fallback-link{ margin-top:6px; font-size:0.76rem; font-weight:700; color:var(--coral); text-decoration:none; border-bottom:1px solid var(--coral); }
+  #voice-video{ width:100%; display:block; aspect-ratio:9/16; background:#000; object-fit:cover; }
+
+  /* ===== REGALO ===== */
+  .gift-locked-msg{ text-align:center; font-size:0.86rem; color:var(--ink-soft); line-height:1.6; padding:10px 0; }
+  .ribbon-wrap{ position:relative; width:100%; max-width:230px; margin:0 auto 8px; }
+  .ribbon{ width:100%; touch-action:none; cursor:grab; }
+  .ribbon.untied{ pointer-events:none; }
+  #gift-svg-wrap{ width:100%; max-width:220px; margin:10px auto 0; cursor:pointer; }
+  .lid{ transform-origin:140px 150px; transition:transform 0.9s cubic-bezier(.34,1.1,.4,1); }
+  #gift-svg-wrap.open .lid{ transform:translateY(-40px) rotate(-18deg); }
+  .glow-burst{ opacity:0; transform:scale(0.5); transform-origin:140px 150px; transition:opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s; }
+  #gift-svg-wrap.open .glow-burst{ opacity:0.9; transform:scale(1); }
+  .tap-hint{ font-size:0.74rem; color:var(--ink-soft); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:6px; opacity:0.8; text-align:center; }
+  #gift-message{ max-width:460px; margin:14px auto 0; opacity:0; transform:translateY(18px); transition:opacity 0.8s ease, transform 0.8s ease; text-align:center; }
+  #gift-message.show{ opacity:1; transform:translateY(0); }
+  #gift-message .gift-line{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(1rem,3vw,1.2rem); color:var(--ink); line-height:1.6; margin-bottom:16px; }
+  .finale-continue{ display:block; margin:10px auto 0; opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity 0.6s ease, transform 0.6s ease; font-weight:700; font-size:0.82rem; letter-spacing:0.04em; color:#fff; background:linear-gradient(135deg, var(--coral), var(--deep)); border:none; padding:13px 26px; border-radius:30px; cursor:pointer; box-shadow:0 10px 22px rgba(179,63,94,0.3); }
+  .finale-continue.show{ opacity:1; transform:translateY(0); pointer-events:auto; animation:nodePulse 2.6s ease-in-out infinite; }
+  .big-title{ font-size:clamp(1.8rem,7vw,2.6rem); font-weight:600; line-height:1.15;
+    background:linear-gradient(100deg, var(--deep) 10%, var(--gold-bright) 35%, var(--coral) 55%, var(--orange) 75%, var(--deep) 95%);
+    background-size:250% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shimmerMove 6s linear infinite; }
+  @keyframes shimmerMove{ to{ background-position:250% center; } }
+  .signature{ margin-top:14px; font-size:0.86rem; color:var(--ink-soft); font-weight:700; }
+  .replay-btn{ margin-top:20px; font-weight:700; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase; color:#fff; background:linear-gradient(135deg, var(--coral), var(--deep)); border:none; padding:11px 22px; border-radius:30px; cursor:pointer; }
+
+  .confetti-piece{ position:fixed; top:-20px; width:9px; height:14px; z-index:250; pointer-events:none; }
+  .petal-piece{ position:fixed; z-index:250; pointer-events:none; }
+
+</style>
+</head>
+<body>
+
+<div class="wash">
+  <div class="blob" id="blob1"></div>
+  <div class="blob" id="blob2"></div>
+  <div class="blob" id="blob3"></div>
+  <div class="blob" id="blob4"></div>
+</div>
+<div id="sparkles"></div>
+<div class="light-burst" id="light-burst"></div>
+
+<div id="gate">
+  <video class="gate-video" id="gate-video" autoplay muted loop playsinline>
+    <source src="jardin-fondo.mp4" type="video/mp4">
+  </video>
+  <div class="gate-scrim"></div>
+
+  <div class="gate-crest" id="gate-crest">✦ Carta Real ✦</div>
+
+  <div class="queen-photo-wrap" id="queen-photo-wrap">
+    <svg class="crown-icon" viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 36 L9 12 L21 25 L32 5 L43 25 L55 12 L60 36 Z" fill="#F4C468" stroke="#E3A63E" stroke-width="1.5" stroke-linejoin="round"></path>
+      <circle cx="9" cy="10" r="3.4" fill="#F2597A"></circle>
+      <circle cx="32" cy="4" r="3.4" fill="#F2597A"></circle>
+      <circle cx="55" cy="10" r="3.4" fill="#F2597A"></circle>
+    </svg>
+    <div class="photo-halo"></div>
+    <div class="photo-ring"></div>
+    <div class="photo-placeholder-round" id="queen-photo-placeholder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="4"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+      <span>Foto de la Reina</span>
+    </div>
+   
+  </div>
+
+  <div class="royal-card" id="royal-card">
+    <div class="wax-seal"><span>R</span></div>
+    <div class="royal-eyebrow">Para la Reina de esta casa</div>
+    <div id="royal-typewriter"></div>
+    <div class="rt-signature" id="rt-signature">— con todo mi amor, Sara</div>
+  </div>
+
+  <div class="rose-enter" id="rose-enter">
+    <div class="rose-wrap" id="rose-wrap">
+      <div class="rose-glow"></div>
+      <svg viewBox="0 0 150 150" width="150" height="150">
+        <g class="rose-petal rp1" fill="#F2597A"><ellipse cx="75" cy="45" rx="26" ry="34"></ellipse></g>
+        <g class="rose-petal rp2" fill="#F2793B" transform-origin="75 75"><ellipse cx="75" cy="45" rx="26" ry="34" transform="rotate(60 75 75)"></ellipse></g>
+        <g class="rose-petal rp3" fill="#F4C468" transform-origin="75 75"><ellipse cx="75" cy="45" rx="26" ry="34" transform="rotate(120 75 75)"></ellipse></g>
+        <g class="rose-petal rp4" fill="#B33F5E" transform-origin="75 75"><ellipse cx="75" cy="45" rx="26" ry="34" transform="rotate(180 75 75)"></ellipse></g>
+        <g class="rose-petal rp5" fill="#F6A8C4" transform-origin="75 75"><ellipse cx="75" cy="45" rx="26" ry="34" transform="rotate(240 75 75)"></ellipse></g>
+        <g class="rose-petal rp6" fill="#E3A63E" transform-origin="75 75"><ellipse cx="75" cy="45" rx="26" ry="34" transform="rotate(300 75 75)"></ellipse></g>
+        <circle cx="75" cy="75" r="14" fill="#8a2e46"></circle>
+      </svg>
+    </div>
+    <div id="gate-hint">Toca la rosa para comenzar</div>
+  </div>
+</div>
+
+<div id="hub">
+  <video class="hub-video" id="hub-video" autoplay muted loop playsinline>
+    <source src="jardin-camino.mp4" type="video/mp4">
+  </video>
+  <div class="hub-head">
+    <div class="hub-eyebrow" id="hub-eyebrow">Tu jardín de cumpleaños</div>
+    <div class="hub-title display" id="hub-title">Camina y descubre</div>
+    <p class="hub-sub" id="hub-sub">Toca cada parada del camino. Completa la pequeña sorpresa que guarda, y se abrirá para ti. Al final del camino te espera un último regalo.</p>
+    <div class="hub-progress-wrap">
+      <div class="hub-progress-track"><div class="hub-progress-fill" id="hub-progress-fill"></div></div>
+      <div class="hub-progress-text" id="hub-progress-text">0 de 7 descubiertos</div>
+    </div>
+    <div class="keepsake-shelf" id="keepsake-shelf"></div>
+    <div class="hub-nav-row">
+      <button class="reset-link" id="back-to-letter-link">🌹 Volver a la carta</button>
+      <button class="reset-link" id="reset-link">🌸 Vivir todo de nuevo</button>
+    </div>
+  </div>
+
+  <div class="hub-map" id="hub-map">
+    <svg class="path-svg" id="path-svg" viewBox="0 0 320 1150" preserveAspectRatio="none"></svg>
+  </div>
+</div>
+
+<div id="panel-overlay">
+  <div class="panel-card" id="panel-card">
+    <button class="panel-close" id="panel-close" aria-label="Cerrar">✕</button>
+    <div id="panel-content"></div>
+  </div>
+</div>
+
+<div class="hub-toast" id="hub-toast"></div>
+
+<div id="grand-finale">
+  <div class="finale-inner">
+    <div class="finale-eyebrow">✦ Con todo mi amor ✦</div>
+    <div class="finale-big display" id="finale-big">Feliz Cumpleaños</div>
+    <div class="finale-script script" id="finale-script">Mamá Hermosa</div>
+    <p class="finale-line" id="finale-line1">Hoy celebramos el regalo de tu vida. Eres una bendición, una luz, una alegría y uno de los regalos más hermosos que Dios le ha dado a nuestra familia.</p>
+    <p class="finale-line" id="finale-line2">Que este nuevo año te traiga más paz, más risas, más salud, más sueños y más motivos para sonreír.</p>
+    <div class="finale-signature">Con todo mi amor — tu hija, Sara</div>
+    <button class="finale-close" id="finale-close">Volver al jardín 🌷</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', function(){ window.scrollTo(0, 0); });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- ambient background ---------- */
+  var sparkContainer = document.getElementById('sparkles');
+  var sparkColors = ['#F4C468','#F2597A','#F2793B'];
+  for(var i=0;i<28;i++){
+    var s = document.createElement('div'); s.className = 'spark';
+    var size = 2 + Math.random()*3;
+    s.style.width = size+'px'; s.style.height = size+'px';
+    s.style.left = Math.random()*100+'vw'; s.style.top = Math.random()*100+'vh';
+    s.style.background = sparkColors[Math.floor(Math.random()*sparkColors.length)];
+    s.style.animationDelay = (Math.random()*2.6)+'s'; s.style.animationDuration = (2+Math.random()*2)+'s';
+    sparkContainer.appendChild(s);
+  }
+  if(!reduced){
+    for(var j=0;j<7;j++){
+      var f = document.createElement('div'); f.className = 'floaty';
+      f.style.left = (10+Math.random()*80)+'vw'; f.style.bottom='0';
+      f.style.animationDelay = (Math.random()*7)+'s'; f.style.animationDuration=(6+Math.random()*3)+'s';
+      f.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#F2597A"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.2C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9z"/></svg>';
+      sparkContainer.appendChild(f);
+    }
+  }
+
+  /* ---------- text reveal helper ---------- */
+  function revealWords(el, opts){
+    opts = opts || {};
+    var stagger = opts.stagger || 70;
+    var text = el.textContent;
+    var words = text.split(/(\s+)/);
+    el.innerHTML = '';
+    var spans = [];
+    words.forEach(function(w){
+      if(w.trim()===''){ el.appendChild(document.createTextNode(w)); return; }
+      var sp = document.createElement('span'); sp.className='rv-word'; sp.textContent = w;
+      el.appendChild(sp); spans.push(sp);
+    });
+    spans.forEach(function(sp, i){
+      setTimeout(function(){ sp.classList.add('in'); }, i*stagger);
+    });
+  }
+  function revealLetters(el, opts){
+    opts = opts || {};
+    var stagger = opts.stagger || 40;
+    var text = el.textContent;
+    el.innerHTML = '';
+    var spans = [];
+    for(var k=0;k<text.length;k++){
+      var ch = text[k];
+      var sp = document.createElement('span'); sp.className='rv-letter';
+      sp.textContent = ch===' ' ? '\u00A0' : ch;
+      el.appendChild(sp); spans.push(sp);
+    }
+    spans.forEach(function(sp, i){
+      setTimeout(function(){ sp.classList.add('in'); }, i*stagger);
+    });
+  }
+
+  function toast(msg){
+    var t = document.getElementById('hub-toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  function dropConfetti(){
+    var el = document.createElement('div'); el.className='confetti-piece';
+    var colors = ['#F2793B','#F2597A','#E3A63E','#B33F5E','#F4C468'];
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.left = Math.random()*100+'vw';
+    var rot = Math.floor(Math.random()*360);
+    document.body.appendChild(el);
+    var duration = 2600+Math.random()*1600;
+    el.animate([{ transform: 'rotate('+rot+'deg) translateY(0)', opacity:0.9 },{ transform: 'rotate('+rot+'deg) translateY(110vh)', opacity:0.2 }], { duration:duration, easing:'ease-in' });
+    setTimeout(function(){ el.remove(); }, duration);
+  }
+  function dropPetal(){
+    var el = document.createElement('div'); el.className='petal-piece';
+    el.innerHTML = '<svg width="12" height="16" viewBox="0 0 24 24" fill="#F2597A"><ellipse cx="12" cy="12" rx="8" ry="12"></ellipse></svg>';
+    el.style.left = Math.random()*100+'vw';
+    el.style.top = '-20px';
+    document.body.appendChild(el);
+    var duration = 3000+Math.random()*1800;
+    el.animate([
+      { transform:'translateY(0) rotate(0deg)', opacity:0.9 },
+      { transform:'translateY(110vh) rotate(' + (Math.random()>0.5?360:-360) + 'deg)', opacity:0.3 }
+    ], { duration:duration, easing:'ease-in' });
+    setTimeout(function(){ el.remove(); }, duration);
+  }
+  function dropHeart(){
+    var el = document.createElement('div'); el.className='petal-piece';
+    var colors = ['#F2597A','#F2793B','#B33F5E'];
+    var color = colors[Math.floor(Math.random()*colors.length)];
+    el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="'+color+'"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.2C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9z"/></svg>';
+    el.style.left = Math.random()*100+'vw';
+    el.style.bottom = '-24px';
+    document.body.appendChild(el);
+    var duration = 2800+Math.random()*1800;
+    var drift = (Math.random()*60-30);
+    el.animate([
+      { transform:'translate(0,0) scale(0.6)', opacity:0 },
+      { transform:'translate('+(drift*0.3)+'px,-30vh) scale(1)', opacity:1, offset:0.15 },
+      { transform:'translate('+drift+'px,-105vh) scale(0.9)', opacity:0 }
+    ], { duration:duration, easing:'ease-out' });
+    setTimeout(function(){ el.remove(); }, duration);
+  }
+  function celebrate(){
+    if(reduced) return;
+    for(var k=0;k<26;k++){ setTimeout(dropConfetti, k*35); }
+    for(var p=0;p<10;p++){ setTimeout(dropPetal, p*70); }
+    for(var h=0;h<14;h++){ setTimeout(dropHeart, h*90); }
+  }
+
+  /* ================= DATA ================= */
+  var museum = [
+    { label:'Tu Fe', text:'Tienes un corazón que siempre busca a Dios, incluso en los momentos difíciles. Tu fe es una de las cosas más hermosas de ti.' },
+    { label:'Tu Corazón', text:'Amas profundamente, cuidas por completo, y cuando alguien que amas te necesita, apareces con toda tu alma.' },
+    { label:'Tu Risa', text:'Tu risa, tus chistes y esa manera tan tuya de llenar cada momento de alegría son parte de lo que te hace inolvidable.' },
+    { label:'Tu Fortaleza', text:'Has recorrido muchos caminos y siempre sigues adelante. Tienes una fortaleza que nos inspira más de lo que imaginas.' },
+    { label:'Tu Belleza', text:'Hermosa por fuera, hermosa por dentro, y cada año más elegante. Está claro que Dios tiene favoritas.' },
+    { label:'Tu Ternura', text:'Con solo un abrazo tuyo, todo se siente más tranquilo. Tu ternura es un refugio para toda la familia.' }
+  ];
+  var galleryCaps = [
+    'Ese postre que no cambiarías por nada',
+    'Un corazón hecho a mano, para ti',
+    'Rosas tan bonitas como tu sonrisa',
+    'Tú y yo, un día cualquiera vuelto especial',
+    'Aventuras que solo nosotras entendemos',
+    'Saltando de alegría, como siempre'
+  ];
+  var wishes = [
+    { word:'Paz', phrase:'Que Dios llene tu corazón de paz este año.', color:'#F6A8C4' },
+    { word:'Salud', phrase:'Que Dios bendiga tu cuerpo, tu mente y tu alma, y te conceda mucha salud.', color:'#F2597A' },
+    { word:'Alegría', phrase:'Que la risa te visite todos los días.', color:'#F4C468' },
+    { word:'Amor', phrase:'Que siempre te sientas rodeada del amor que tú misma das.', color:'#F2793B' },
+    { word:'Sueños', phrase:'Que Dios te sorprenda con sueños nuevos y hermosos.', color:'#B33F5E' }
+  ];
+  var faithText = 'Mamá Hermosa, oro para que Dios llene este nuevo año de tu vida con paz, salud, alegría, amor y sorpresas hermosas. Que la Santísima Virgen María te cubra con su manto, proteja tu corazón y guíe cada paso que das.';
+
+  /* ================= NODE CONFIG & MAP ================= */
+  var nodes = [
+    { id:'museo',     x:160, y:75,   label:'Razones', icon:'heart' },
+    { id:'reporte',   x:70,  y:250,  label:'Reporte', icon:'seal' },
+    { id:'galeria',   x:250, y:420,  label:'Recuerdos', icon:'camera' },
+    { id:'ramo',      x:80,  y:590,  label:'Deseos', icon:'flower' },
+    { id:'bendicion', x:240, y:760,  label:'Bendición', icon:'candle' },
+    { id:'mensaje',   x:90,  y:930,  label:'Mensaje', icon:'envelope' },
+    { id:'regalo',    x:160, y:1010, label:'Regalo final', icon:'gift', final:true }
+  ];
+  var STORAGE_KEY = 'mamaHermosaHubProgress_v1';
+  var completed = {};
+  try{
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    completed = saved && typeof saved === 'object' ? saved : {};
+  }catch(e){ completed = {}; }
+  function saveProgress(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); }catch(e){}
+  }
+
+  function flowerIconSVG(color){
+    return '<svg viewBox="0 0 40 40"><g>'+
+      [0,72,144,216,288].map(function(a){
+        var rad=(a-90)*Math.PI/180, px=20+Math.cos(rad)*9, py=20+Math.sin(rad)*9;
+        return '<ellipse cx="'+px+'" cy="'+py+'" rx="7" ry="5" fill="'+color+'" transform="rotate('+a+' '+px+' '+py+')"></ellipse>';
+      }).join('')+
+      '<circle cx="20" cy="20" r="5" fill="#E3A63E"></circle></g></svg>';
+  }
+  var giftIconSVG = '<svg viewBox="0 0 40 40"><rect x="8" y="17" width="24" height="16" rx="2" fill="#F2597A"></rect><rect x="8" y="17" width="24" height="5" fill="#B33F5E"></rect><rect x="18" y="17" width="4" height="16" fill="#F4C468"></rect><circle cx="16" cy="14" r="4" fill="#F4C468"></circle><circle cx="24" cy="14" r="4" fill="#F4C468"></circle></svg>';
+  var heartIconSVG = '<svg viewBox="0 0 24 24" fill="#F2597A"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.2C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9z"/></svg>';
+  var sealIconSVG = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#B33F5E"></circle><text x="20" y="26" font-family="Georgia, serif" font-size="17" fill="#f8d9c8" text-anchor="middle">R</text></svg>';
+  var cameraIconSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#B33F5E" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="4"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>';
+  var candleIconSVG = '<svg viewBox="0 0 24 30"><ellipse cx="12" cy="6" rx="5" ry="6" fill="#F2793B"></ellipse><rect x="8" y="12" width="8" height="16" rx="2" fill="#fdf4e6"></rect></svg>';
+  var envelopeIconSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#B33F5E" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 6l8 7 8-7"></path></svg>';
+  var iconMap = { heart:heartIconSVG, seal:sealIconSVG, camera:cameraIconSVG, flower:flowerIconSVG('#F2597A'), candle:candleIconSVG, envelope:envelopeIconSVG, gift:giftIconSVG };
+  var lockSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#7A5744" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
+
+  var hubMap = document.getElementById('hub-map');
+  var pathSvg = document.getElementById('path-svg');
+
+  // build connecting path segments between consecutive nodes
+  for(var n=0;n<nodes.length-1;n++){
+    var a = nodes[n], b = nodes[n+1];
+    var midY = (a.y+b.y)/2;
+    var d = 'M '+a.x+' '+a.y+' C '+a.x+' '+midY+' '+b.x+' '+midY+' '+b.x+' '+b.y;
+    var path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', d);
+    path.setAttribute('class','path-seg');
+    path.setAttribute('data-after', nodes[n].id);
+    pathSvg.appendChild(path);
+  }
+  // prep each segment for a hand-drawn reveal: hidden by default, instantly shown if already completed
+  document.querySelectorAll('.path-seg').forEach(function(seg){
+    var len = seg.getTotalLength();
+    var afterId = seg.getAttribute('data-after');
+    seg.style.strokeDasharray = len;
+    if(completed[afterId]){
+      seg.style.strokeDashoffset = 0;
+      seg.classList.add('lit');
+    } else {
+      seg.style.strokeDashoffset = len;
+    }
+  });
+
+  var nodeEls = {};
+  var keepsakeShelf = document.getElementById('keepsake-shelf');
+  var keepsakeEls = {};
+  nodes.forEach(function(node, nIdx){
+    var btn = document.createElement('button');
+    btn.className = 'node' + (node.final ? ' final' : '');
+    btn.style.left = (node.x/320*100)+'%';
+    btn.style.top = (node.y/1150*100)+'%';
+    var sway = document.createElement('div'); sway.className='node-sway';
+    sway.style.animationDelay = (nIdx*-0.55)+'s';
+    var circle = document.createElement('div'); circle.className='node-circle';
+    var iconWrap = document.createElement('div'); iconWrap.className='node-icon';
+    iconWrap.innerHTML = iconMap[node.icon] || iconMap.flower;
+    var ring = document.createElement('div'); ring.className='node-ring';
+    var lock = document.createElement('div'); lock.className='node-lock'; lock.innerHTML = lockSVG;
+    circle.appendChild(iconWrap); circle.appendChild(ring); circle.appendChild(lock);
+    sway.appendChild(circle);
+    var label = document.createElement('div'); label.className='node-label'; label.textContent = node.label;
+    btn.appendChild(sway); btn.appendChild(label);
+    btn.addEventListener('click', function(){ onNodeClick(this.dataset.id); });
+    btn.dataset.id = node.id;
+    hubMap.appendChild(btn);
+    nodeEls[node.id] = btn;
+
+    var token = document.createElement('div'); token.className='keepsake-token';
+    token.innerHTML = iconMap[node.icon] || iconMap.flower;
+    keepsakeShelf.appendChild(token);
+    keepsakeEls[node.id] = token;
+  });
+
+  function refreshHub(){
+    var doneCount = 0;
+    nodes.forEach(function(node, idx){
+      var isFinal = !!node.final;
+      var prereqDone = isFinal ? nodes.slice(0,-1).every(function(nn){ return completed[nn.id]; }) : true;
+      var isDone = !!completed[node.id];
+      if(isDone) doneCount++;
+      var el = nodeEls[node.id];
+      el.classList.remove('unlocked');
+      if(isDone){ el.classList.add('unlocked'); }
+      else if(isFinal && prereqDone){ el.classList.add('unlocked'); }
+      var token = keepsakeEls[node.id];
+      if(token) token.classList.toggle('filled', isDone);
+    });
+    document.querySelectorAll('.path-seg').forEach(function(seg){
+      var after = seg.getAttribute('data-after');
+      seg.classList.toggle('lit', !!completed[after]);
+    });
+    var pct = Math.round(doneCount/nodes.length*100);
+    document.getElementById('hub-progress-fill').style.width = pct+'%';
+    document.getElementById('hub-progress-text').textContent = doneCount+' de '+nodes.length+' descubiertos';
+  }
+
+  function markComplete(id){
+    if(completed[id]) return;
+    completed[id] = true;
+    saveProgress();
+    refreshHub();
+    drawSegmentAfter(id);
+    var token = keepsakeEls[id];
+    if(token){
+      token.classList.add('filled');
+      token.classList.remove('pop'); void token.offsetWidth; token.classList.add('pop');
+    }
+    var el = nodeEls[id];
+    if(el){
+      el.classList.remove('bloom-pop'); void el.offsetWidth; el.classList.add('bloom-pop');
+      burstAtElement(el);
+    }
+  }
+
+  function drawSegmentAfter(id){
+    var seg = pathSvg.querySelector('.path-seg[data-after="'+id+'"]');
+    if(!seg) return;
+    seg.style.transition = 'stroke-dashoffset 1.15s ease, stroke 0.6s ease';
+    void seg.getBoundingClientRect();
+    seg.style.strokeDashoffset = '0';
+    spawnLeaves(seg);
+  }
+  function spawnLeaves(seg){
+    if(reduced) return;
+    var len = seg.getTotalLength();
+    [0.28, 0.55, 0.82].forEach(function(f, i){
+      var pt = seg.getPointAtLength(len*f);
+      setTimeout(function(){
+        var leaf = document.createElementNS('http://www.w3.org/2000/svg','g');
+        var rot = Math.round(Math.random()*70-35);
+        leaf.setAttribute('transform','translate('+pt.x+','+pt.y+') scale(0)');
+        leaf.innerHTML = '<ellipse cx="0" cy="0" rx="5.5" ry="2.8" fill="#8AA05B" transform="rotate('+rot+')"></ellipse>';
+        pathSvg.appendChild(leaf);
+        requestAnimationFrame(function(){
+          leaf.style.transition = 'transform 0.5s cubic-bezier(.34,1.6,.5,1)';
+          leaf.setAttribute('transform','translate('+pt.x+','+pt.y+') scale(1)');
+        });
+      }, 350 + i*260);
+    });
+  }
+
+  function burstAtElement(el){
+    if(reduced) return;
+    var rect = el.getBoundingClientRect();
+    var cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+    var colors = ['#F4C468','#F2597A','#F2793B','#E3A63E'];
+    for(var i=0;i<14;i++){
+      (function(){
+        var s = document.createElement('div'); s.className='node-spark';
+        var size = 4 + Math.random()*5;
+        s.style.width = size+'px'; s.style.height = size+'px';
+        s.style.background = colors[Math.floor(Math.random()*colors.length)];
+        s.style.left = cx+'px'; s.style.top = cy+'px';
+        document.body.appendChild(s);
+        var angle = Math.random()*Math.PI*2;
+        var dist = 40 + Math.random()*50;
+        var dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist;
+        var anim = s.animate([
+          { transform:'translate(-50%,-50%) translate(0,0) scale(1)', opacity:1 },
+          { transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(0.3)', opacity:0 }
+        ], { duration:650+Math.random()*300, easing:'ease-out' });
+        anim.onfinish = function(){ s.remove(); };
+      })();
+    }
+  }
+
+  function onNodeClick(id){
+    var node = nodes.filter(function(n){ return n.id===id; })[0];
+    if(node.final){
+      var ready = nodes.slice(0,-1).every(function(nn){ return completed[nn.id]; });
+      if(!ready && !completed.regalo){
+        toast('Completa las otras 6 sorpresas del jardín primero 🌸');
+        var el = nodeEls[id];
+        el.classList.remove('node-shake'); void el.offsetWidth; el.classList.add('node-shake');
+        return;
+      }
+    }
+    openPanel(id);
+  }
+
+  /* ================= PANEL PLUMBING ================= */
+  var overlay = document.getElementById('panel-overlay');
+  var panelContent = document.getElementById('panel-content');
+  var activePanelDragEl = null;
+  document.getElementById('panel-close').addEventListener('click', closePanel);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) closePanel(); });
+  function cleanupDragEl(){
+    if(activePanelDragEl && activePanelDragEl.parentElement){
+      activePanelDragEl.remove();
+    }
+    activePanelDragEl = null;
+  }
+  function closePanel(){ overlay.classList.remove('show'); cleanupDragEl(); }
+  function openPanel(id){
+    cleanupDragEl();
+    panelContent.innerHTML = '';
+    builders[id]();
+    overlay.classList.add('show');
+  }
+  function hideGrandFinaleInstant(){
+    var finale = document.getElementById('grand-finale');
+    finale.style.transition = 'none';
+    finale.classList.remove('show');
+    void finale.offsetWidth;
+    finale.style.transition = '';
+  }
+  function showGrandFinale(){
+    closePanel();
+    var finale = document.getElementById('grand-finale');
+    finale.classList.add('show');
+    var l1 = document.getElementById('finale-line1');
+    var l2 = document.getElementById('finale-line2');
+    l1.style.opacity = '0'; l2.style.opacity = '0';
+    setTimeout(function(){ l1.style.opacity='1'; revealWords(l1, {stagger:30}); }, 500);
+    setTimeout(function(){ l2.style.opacity='1'; revealWords(l2, {stagger:30}); }, 1400);
+    celebrate();
+    setTimeout(celebrate, 900);
+    setTimeout(celebrate, 1900);
+  }
+  document.getElementById('finale-close').addEventListener('click', function(){
+    hideGrandFinaleInstant();
+  });
+
+  function panelHeader(eyebrow, title, sub){
+    var e = document.createElement('div'); e.className='panel-eyebrow'; e.textContent=eyebrow;
+    var t = document.createElement('div'); t.className='panel-title display'; t.textContent=title;
+    panelContent.appendChild(e); panelContent.appendChild(t);
+    if(sub){ var s=document.createElement('p'); s.className='panel-sub'; s.textContent=sub; panelContent.appendChild(s); }
+    setTimeout(function(){ revealWords(t, {stagger:60}); }, 30);
+  }
+  function doneBadge(text, id){
+    var w = document.createElement('div'); w.className='badge-wrap';
+    var b = document.createElement('div'); b.className='panel-done-badge'; b.textContent = text || 'Descubierto';
+    w.appendChild(b);
+    if(id){
+      var replay = document.createElement('button'); replay.className='replay-task-btn'; replay.textContent='↻ Revivir este recuerdo';
+      replay.addEventListener('click', function(){
+        delete completed[id];
+        saveProgress();
+        refreshHub();
+        openPanel(id);
+      });
+      w.appendChild(replay);
+    }
+    panelContent.appendChild(w);
+  }
+
+  var builders = {};
+
+  /* ---------- 1. MUSEO: heart hunt ---------- */
+  builders.museo = function(){
+    if(completed.museo){
+      panelHeader('Un pequeño museo', 'Razones por las que te celebramos');
+      doneBadge(null, 'museo');
+      var grid = document.createElement('div'); grid.className='card-grid'; grid.style.marginTop='14px';
+      museum.forEach(function(m){ grid.appendChild(makeReasonCard(m, true)); });
+      panelContent.appendChild(grid);
+      return;
+    }
+    panelHeader('Un pequeño museo', 'Razones por las que te celebramos', 'Toca los corazones escondidos para descubrir cada razón');
+    var field = document.createElement('div'); field.className='heart-field';
+    var hint = document.createElement('div'); hint.className='field-hint'; hint.textContent='0 de '+museum.length+' corazones encontrados';
+    var grid = document.createElement('div'); grid.className='card-grid';
+    panelContent.appendChild(field); panelContent.appendChild(hint); panelContent.appendChild(grid);
+
+    var found = 0;
+    museum.forEach(function(m, i){
+      var hb = document.createElement('button'); hb.className='heart-btn';
+      var left = 12 + Math.random()*76, top = 18 + Math.random()*64;
+      hb.style.left = left+'%'; hb.style.top = top+'%';
+      hb.style.animationDelay = (Math.random()*2)+'s';
+      hb.innerHTML = '<svg viewBox="0 0 24 24" fill="#F2597A"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1.1 4 2.2C10.6 6.1 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9z"/></svg>';
+      hb.addEventListener('click', function(){
+        if(hb.classList.contains('found')) return;
+        hb.classList.add('found');
+        hb.animate([{ transform:'scale(1)', opacity:1 },{ transform:'scale(1.6)', opacity:0 }], { duration:400, easing:'ease-out' });
+        setTimeout(function(){ hb.style.visibility='hidden'; }, 380);
+        found++;
+        hint.textContent = found+' de '+museum.length+' corazones encontrados';
+        var card = makeReasonCard(m, false);
+        grid.appendChild(card);
+        setTimeout(function(){ card.classList.add('in'); }, 30);
+        if(found===museum.length){
+          setTimeout(function(){
+            field.style.transition = 'max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease';
+            field.style.maxHeight = field.offsetHeight+'px';
+            void field.offsetHeight;
+            field.style.maxHeight = '0px';
+            field.style.opacity = '0';
+            field.style.marginBottom = '0';
+            markComplete('museo'); toast('¡Recuerdo desbloqueado! 🌸');
+          }, 400);
+        }
+      });
+      field.appendChild(hb);
+    });
+  };
+  function makeReasonCard(m, visible){
+    var card = document.createElement('div'); card.className='reason-card'+(visible?' in':'');
+    var lab = document.createElement('div'); lab.className='rc-label'; lab.textContent = m.label;
+    var txt = document.createElement('div'); txt.className='rc-text'; txt.textContent = m.text;
+    card.appendChild(lab); card.appendChild(txt);
+    return card;
+  }
+
+  /* ---------- 2. REPORTE: drag stamp ---------- */
+  var reportRows = [
+    ['Estado','Bendecida, hermosa, amada y radiante'],
+    ['Edad','Protegida por confidencialidad familiar'],
+    ['Nivel de corazón','Extra grande'],
+    ['Nivel de fe','Con conexión directa con Dios'],
+    ['Superpoder','Amar con todo el corazón'],
+    ['Conocida por','Cuidar, orar con fe, y llenar el hogar de amor'],
+    ['Tratamiento recomendado hoy','Flores, pastel, abrazos y cero preocupaciones'],
+    ['Resultado final','Reina del cumpleaños confirmada']
+  ];
+  builders.reporte = function(){
+    if(completed.reporte){
+      panelHeader('Documento oficial', 'Reporte Oficial de Cumpleaños');
+      doneBadge(null, 'reporte');
+      var rc = buildReportCard(true);
+      var stampStatic = document.createElement('div'); stampStatic.className='stamp-static'; stampStatic.textContent='APROBADO';
+      rc.appendChild(stampStatic);
+      panelContent.appendChild(rc);
+      return;
+    }
+    panelHeader('Documento oficial', 'Reporte Oficial de Cumpleaños', 'Arrastra el sello hacia el círculo del documento para aprobarlo');
+    var wrap = document.createElement('div'); wrap.className='stamp-zone-wrap';
+    var stamp = document.createElement('div'); stamp.className='drag-stamp'; stamp.textContent='APROBADO';
+    var rc = buildReportCard(true);
+    wrap.appendChild(rc); wrap.appendChild(stamp);
+    panelContent.appendChild(wrap);
+
+    var dropZone = rc.querySelector('.report-drop');
+    var dragging = false, offsetX = 0, offsetY = 0, origLeft = 0, origTop = 0;
+
+    function down(e){
+      if(stamp.classList.contains('placed')) return;
+      dragging = true;
+      stamp.style.cursor = 'grabbing';
+      var rect = stamp.getBoundingClientRect();
+      origLeft = rect.left; origTop = rect.top;
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      
+      if(stamp.parentElement !== overlay){
+        overlay.appendChild(stamp);
+        stamp.style.zIndex = '50';
+        activePanelDragEl = stamp;
+      }
+      stamp.style.position = 'fixed';
+      stamp.style.left = rect.left+'px';
+      stamp.style.top = rect.top+'px';
+      stamp.style.margin = '0';
+      stamp.style.transition = '';
+      try{ stamp.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    }
+    function move(e){
+      if(!dragging) return;
+      stamp.style.left = (e.clientX - offsetX)+'px';
+      stamp.style.top = (e.clientY - offsetY)+'px';
+    }
+    function up(e){
+      if(!dragging) return;
+      dragging = false;
+      stamp.style.cursor = 'grab';
+      var sRect = stamp.getBoundingClientRect();
+      var dRect = dropZone.getBoundingClientRect();
+      var sCenterX = sRect.left+sRect.width/2, sCenterY = sRect.top+sRect.height/2;
+      var dCenterX = dRect.left+dRect.width/2, dCenterY = dRect.top+dRect.height/2;
+      var dist = Math.hypot(sCenterX-dCenterX, sCenterY-dCenterY);
+      if(dist < 50){
+        stamp.classList.add('placed');
+        stamp.style.left = (dCenterX-32)+'px'; stamp.style.top = (dCenterY-32)+'px';
+        stamp.style.transform = 'rotate(-14deg) scale(1.05)';
+        setTimeout(function(){ markComplete('reporte'); toast('¡Recuerdo desbloqueado! 🌸'); }, 350);
+      } else {
+        stamp.style.transition = 'left 0.4s cubic-bezier(.34,1.5,.5,1), top 0.4s cubic-bezier(.34,1.5,.5,1)';
+        stamp.style.left = origLeft+'px'; stamp.style.top = origTop+'px';
+      }
+    }
+    stamp.style.touchAction = 'none';
+    stamp.addEventListener('pointerdown', down);
+    stamp.addEventListener('pointermove', move);
+    stamp.addEventListener('pointerup', up);
+    stamp.addEventListener('pointercancel', up);
+  };
+  function buildReportCard(revealed){
+    var rc = document.createElement('div'); rc.className='report-card';
+    var drop = document.createElement('div'); drop.className='report-drop';
+    var title = document.createElement('div'); title.className='report-title display'; title.textContent='Mamá Hermosa';
+    rc.appendChild(drop); rc.appendChild(title);
+    reportRows.forEach(function(r){
+      var row = document.createElement('div'); row.className='report-row'+(revealed?' in':'');
+      row.innerHTML = '<span>'+r[0]+'</span><span>'+r[1]+'</span>';
+      rc.appendChild(row);
+    });
+    return rc;
+  }
+
+
+  /* ---------- 3. GALERIA: scratch photos ---------- */
+  builders.galeria = function(){
+    if(completed.galeria){
+      panelHeader('Un vuelo por el tiempo', 'Los momentos que llevamos en el corazón');
+      doneBadge(null, 'galeria');
+      var wrap = document.createElement('div'); wrap.className='timeline-wrap';
+      galleryCaps.forEach(function(cap, i){ wrap.appendChild(makePolaroid(cap, true, i+1)); });
+      panelContent.appendChild(wrap);
+      return;
+    }
+    panelHeader('Un vuelo por el tiempo', 'Los momentos que llevamos en el corazón', 'Raspa cada foto con el dedo para revelarla');
+    var hint = document.createElement('div'); hint.className='gallery-hint'; hint.textContent='0 de '+galleryCaps.length+' fotos reveladas';
+    var wrap = document.createElement('div'); wrap.className='timeline-wrap';
+    panelContent.appendChild(hint); panelContent.appendChild(wrap);
+    var revealedCount = 0;
+    galleryCaps.forEach(function(cap, i){
+      var p = makePolaroid(cap, false, i+1);
+      wrap.appendChild(p);
+      setupScratch(p, function(){
+        revealedCount++;
+        hint.textContent = revealedCount+' de '+galleryCaps.length+' fotos reveladas';
+        if(revealedCount===galleryCaps.length){ setTimeout(function(){ markComplete('galeria'); toast('¡Recuerdo desbloqueado! 🌸'); }, 400); }
+      });
+    });
+  };
+  function tryLoadImage(candidates, onFound){
+    function attempt(i){
+      if(i>=candidates.length) return;
+      var img = new Image();
+      img.onload = function(){ onFound(candidates[i]); };
+      img.onerror = function(){ attempt(i+1); };
+      img.src = candidates[i];
+    }
+    attempt(0);
+  }
+  function makePolaroid(cap, revealed, index){
+    var p = document.createElement('div'); p.className='polaroid';
+    var area = document.createElement('div'); area.className='scratch-area';
+    var photo = document.createElement('div'); photo.className='scratch-photo';
+    photo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="4"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>';
+    area.appendChild(photo);
+    if(index){
+      tryLoadImage(['Recuerdo-'+index+'.jpg','Recuerdo-'+index+'.jpeg','Recuerdo-'+index+'.png'], function(src){
+        photo.classList.add('has-photo');
+        var pos = (index===4) ? 'center 75%' : 'center';
+        photo.innerHTML = '<img src="'+src+'" alt="" style="object-position:'+pos+';">';
+      });
+    }
+    if(!revealed){
+      var canvas = document.createElement('canvas'); canvas.className='scratch-canvas';
+      area.appendChild(canvas);
+      p._canvas = canvas;
+    }
+    var capEl = document.createElement('span'); capEl.className='polaroid-cap'; capEl.textContent = cap;
+    p.appendChild(area); p.appendChild(capEl);
+    return p;
+  }
+  function setupScratch(polaroid, onDone){
+    var canvas = polaroid._canvas;
+    var area = canvas.parentElement;
+    function size(){
+      canvas.width = area.clientWidth; canvas.height = area.clientHeight;
+      var ctx = canvas.getContext('2d');
+      var grad = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+      grad.addColorStop(0, '#F4C468'); grad.addColorStop(1, '#F2793B');
+      ctx.fillStyle = grad; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = '700 11px Nunito Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('RASPA AQUÍ', canvas.width/2, canvas.height/2);
+    }
+    size();
+    var ctx = canvas.getContext('2d');
+    var drawing = false, doneAlready = false;
+    function getPos(e){
+      var rect = canvas.getBoundingClientRect();
+      var pt = e.touches ? e.touches[0] : e;
+      return { x: pt.clientX-rect.left, y: pt.clientY-rect.top };
+    }
+    function scratchAt(pos){
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 18, 0, Math.PI*2);
+      ctx.fill();
+    }
+    var lastCheck = 0;
+    function checkCleared(){
+      var now = Date.now();
+      if(now-lastCheck < 250) return;
+      lastCheck = now;
+      var imgData = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      var total = imgData.length/4, cleared=0;
+      for(var k=3;k<imgData.length;k+=4*25){ if(imgData[k]===0) cleared++; }
+      var ratio = cleared/(total/25);
+      if(ratio > 0.5 && !doneAlready){
+        doneAlready = true;
+        canvas.classList.add('done');
+        setTimeout(function(){ onDone(); }, 500);
+      }
+    }
+    function start(e){ drawing = true; scratchAt(getPos(e)); try{ canvas.setPointerCapture(e.pointerId); }catch(err){} e.preventDefault(); }
+    function move(e){ if(!drawing) return; scratchAt(getPos(e)); checkCleared(); e.preventDefault(); }
+    function end(){ drawing = false; checkCleared(); }
+    canvas.style.touchAction = 'none';
+    canvas.addEventListener('pointerdown', start);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+  }
+
+  /* ---------- 4. RAMO: watering ---------- */
+  builders.ramo = function(){
+    if(completed.ramo){
+      panelHeader('Deseos para tu nuevo año', 'Un ramo de deseos de cumpleaños');
+      doneBadge(null, 'ramo');
+      var garden = document.createElement('div'); garden.className='garden';
+      wishes.forEach(function(w){ garden.appendChild(makeFlowerUnit(w, true)); });
+      panelContent.appendChild(garden);
+      var cardsWrap = document.createElement('div');
+      wishes.forEach(function(w){
+        var c = document.createElement('div'); c.className='flower-card show';
+        c.innerHTML = '<div class="fc-word">'+w.word+'</div><div class="fc-phrase">'+w.phrase+'</div>';
+        cardsWrap.appendChild(c);
+      });
+      panelContent.appendChild(cardsWrap);
+      var svgFinal = buildBouquetSVG();
+      panelContent.appendChild(svgFinal);
+      setTimeout(function(){ animateBouquet(svgFinal); }, 100);
+      return;
+    }
+    panelHeader('Deseos para tu nuevo año', 'Un ramo de deseos de cumpleaños', 'Mantén presionada cada flor para regarla y verla florecer');
+    var hint = document.createElement('div'); hint.className='garden-hint'; hint.textContent='0 de 5 flores florecidas';
+    var garden = document.createElement('div'); garden.className='garden';
+    var card = document.createElement('div'); card.className='flower-card';
+    panelContent.appendChild(hint); panelContent.appendChild(garden); panelContent.appendChild(card);
+    var bloomed = 0;
+    var svgFinal = buildBouquetSVG();
+    panelContent.appendChild(svgFinal);
+
+    wishes.forEach(function(w){
+      var unit = makeFlowerUnit(w, false);
+      garden.appendChild(unit);
+      var holdBtn = unit.querySelector('.flower-hold');
+      var ringCircle = unit.querySelector('.water-ring circle');
+      var circumference = 2*Math.PI*30;
+      ringCircle.style.strokeDasharray = circumference;
+      ringCircle.style.strokeDashoffset = circumference;
+      var timer=null, progress=0, holding=false;
+      function tick(){
+        if(!holding) return;
+        progress += 3;
+        var offset = circumference*(1-progress/100);
+        ringCircle.style.strokeDashoffset = Math.max(0, offset);
+        if(progress>=100){
+          holding=false; clearInterval(timer);
+          unit.classList.add('bloomed');
+          bloomed++;
+          hint.textContent = bloomed+' de 5 flores florecidas';
+          card.innerHTML = '<div class="fc-word">'+w.word+'</div><div class="fc-phrase">'+w.phrase+'</div>';
+          card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+          if(bloomed===wishes.length){
+            setTimeout(function(){ animateBouquet(svgFinal); markComplete('ramo'); toast('¡Recuerdo desbloqueado! 🌸'); }, 400);
+          }
+        }
+      }
+      function press(e){ if(unit.classList.contains('bloomed')) return; holding=true; progress = Math.max(progress,0); timer = setInterval(tick, 30); e.preventDefault(); }
+      function release(){ if(unit.classList.contains('bloomed')) return; holding=false; clearInterval(timer); progress=0; ringCircle.style.strokeDashoffset = circumference; }
+      holdBtn.addEventListener('mousedown', press);
+      holdBtn.addEventListener('mouseup', release);
+      holdBtn.addEventListener('mouseleave', release);
+      holdBtn.addEventListener('touchstart', press, {passive:false});
+      holdBtn.addEventListener('touchend', release);
+    });
+  };
+  function makeFlowerUnit(w, bloomed){
+    var unit = document.createElement('div'); unit.className='flower-unit'+(bloomed?' bloomed':'');
+    var hold = document.createElement('button'); hold.className='flower-hold';
+    var ringWrap = document.createElement('div'); ringWrap.className='water-ring';
+    ringWrap.innerHTML = '<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30"></circle></svg>';
+    var svgWrap = document.createElement('div'); svgWrap.className='flower-svg';
+    svgWrap.innerHTML = buildFlowerInnerSVG(w.color);
+    hold.appendChild(svgWrap); hold.appendChild(ringWrap);
+    var word = document.createElement('div'); word.className='flower-word'; word.textContent = w.word;
+    unit.appendChild(hold); unit.appendChild(word);
+    return unit;
+  }
+  function buildFlowerInnerSVG(color){
+    var petals = [0,72,144,216,288].map(function(a){
+      var rad=(a-90)*Math.PI/180, px=30+Math.cos(rad)*13, py=30+Math.sin(rad)*13;
+      return '<ellipse class="petal" cx="'+px+'" cy="'+py+'" rx="10" ry="7" fill="'+color+'" transform="rotate('+a+' '+px+' '+py+')"></ellipse>';
+    }).join('');
+    return '<svg viewBox="0 0 60 60" width="100%" height="100%">'+petals+'<circle cx="30" cy="30" r="7" fill="#E3A63E"></circle></svg>';
+  }
+  function buildBouquetSVG(){
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('id','bouquet-final'); svg.setAttribute('viewBox','0 0 340 210');
+    svg.innerHTML =
+      '<defs><linearGradient id="vaseGrad" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0%" stop-color="#F4C468"></stop><stop offset="100%" stop-color="#E3A63E"></stop>'+
+      '</linearGradient></defs>'+
+      '<g id="bouquet-stems"></g>'+
+      '<g id="bouquet-leaves"></g>'+
+      '<g id="bouquet-flowers-live"></g>'+
+      '<path d="M133 156 L207 156 L192 204 C192 208 148 208 148 204 Z" fill="url(#vaseGrad)"></path>'+
+      '<ellipse cx="170" cy="156" rx="37" ry="7" fill="#B3792A"></ellipse>'+
+      '<ellipse cx="170" cy="154" rx="34" ry="5.5" fill="#F8DBA0"></ellipse>';
+    return svg;
+  }
+  function animateBouquet(svgEl){
+    var g = svgEl.querySelector('#bouquet-flowers-live');
+    var leavesG = svgEl.querySelector('#bouquet-leaves');
+    var stemsG = svgEl.querySelector('#bouquet-stems');
+    if(!g || g.childNodes.length) return;
+    var svgNS='http://www.w3.org/2000/svg';
+
+    var leaves = [ {x:112,y:118,r:-35},{x:228,y:118,r:35},{x:150,y:100,r:-15},{x:190,y:100,r:15} ];
+    leaves.forEach(function(lf){
+      var leaf = document.createElementNS(svgNS,'ellipse');
+      leaf.setAttribute('cx',lf.x); leaf.setAttribute('cy',lf.y);
+      leaf.setAttribute('rx',16); leaf.setAttribute('ry',7);
+      leaf.setAttribute('fill','#8AA05B');
+      leaf.setAttribute('transform','rotate('+lf.r+' '+lf.x+' '+lf.y+')');
+      leavesG.appendChild(leaf);
+    });
+
+    var stems = [ {x:170,y:60},{x:135,y:85},{x:205,y:85} ];
+    stems.forEach(function(st){
+      var line = document.createElementNS(svgNS,'line');
+      line.setAttribute('x1',170); line.setAttribute('y1',154);
+      line.setAttribute('x2',st.x); line.setAttribute('y2',st.y);
+      line.setAttribute('stroke','#8AA05B'); line.setAttribute('stroke-width','3'); line.setAttribute('stroke-linecap','round');
+      stemsG.appendChild(line);
+    });
+
+    var flowers = [
+      {x:170,y:32,s:1.3, c:'#B33F5E'},
+      {x:128,y:48,s:1.08,c:'#F2597A'},
+      {x:212,y:48,s:1.08,c:'#F4C468'},
+      {x:98, y:76,s:1.0, c:'#F6A8C4'},
+      {x:242,y:76,s:1.0, c:'#F2793B'},
+      {x:150,y:64,s:0.95,c:'#F4C468'},
+      {x:190,y:64,s:0.95,c:'#F6A8C4'},
+      {x:120,y:100,s:0.88,c:'#F2793B'},
+      {x:220,y:100,s:0.88,c:'#B33F5E'}
+    ];
+    flowers.forEach(function(f, idx){
+      var fg = document.createElementNS(svgNS,'g');
+      fg.setAttribute('transform','translate('+f.x+','+f.y+') scale(0)');
+      var petals='';
+      for(var i=0;i<5;i++){
+        var rad=(i*72-90)*Math.PI/180, px=Math.cos(rad)*13, py=Math.sin(rad)*13;
+        petals += '<ellipse cx="'+px+'" cy="'+py+'" rx="10" ry="7" fill="'+f.c+'" transform="rotate('+(i*72)+' '+px+' '+py+')"></ellipse>';
+      }
+      petals += '<circle cx="0" cy="0" r="6.5" fill="#E3A63E"></circle>';
+      fg.innerHTML = petals;
+      g.appendChild(fg);
+      setTimeout(function(){ fg.style.transition='transform 0.6s cubic-bezier(.34,1.56,.64,1)'; fg.setAttribute('transform','translate('+f.x+','+f.y+') scale('+f.s+')'); }, idx*110);
+    });
+  }
+
+
+  /* ---------- 5. BENDICION: candles ---------- */
+  builders.bendicion = function(){
+    if(completed.bendicion){
+      panelHeader('Una bendición para ti', 'Tres velas por tu nuevo año');
+      doneBadge(null, 'bendicion');
+      var row = document.createElement('div'); row.className='candle-row';
+      for(var i=0;i<3;i++) row.appendChild(makeCandleUnit(true));
+      panelContent.appendChild(row);
+      var txt = document.createElement('p'); txt.id='faith-text'; txt.textContent = faithText;
+      panelContent.appendChild(txt);
+      setTimeout(function(){ revealWords(txt, {stagger:35}); }, 200);
+      return;
+    }
+    panelHeader('Una bendición para ti', 'Tres velas por tu nuevo año', 'Mantén presionada cada vela hasta encenderla');
+    var hint = document.createElement('div'); hint.className='faith-hint'; hint.textContent='0 de 3 velas encendidas';
+    var row = document.createElement('div'); row.className='candle-row';
+    var txt = document.createElement('p'); txt.id='faith-text'; txt.style.opacity='0'; txt.textContent = faithText;
+    panelContent.appendChild(hint); panelContent.appendChild(row); panelContent.appendChild(txt);
+    var lit = 0;
+    for(var i=0;i<3;i++){
+      var unit = makeCandleUnit(false);
+      row.appendChild(unit);
+      var holdBtn = unit.querySelector('.candle-hold');
+      var fill = unit.querySelector('.candle-progress-fill');
+      var timer=null, progress=0, holding=false;
+      function tick(u, f, hb){
+        return function(){
+          if(!hb._holding) return;
+          hb._progress += 4;
+          f.style.width = Math.min(100,hb._progress)+'%';
+          if(hb._progress>=100){
+            hb._holding=false; clearInterval(hb._timer);
+            u.classList.add('lit');
+            lit++;
+            hint.textContent = lit+' de 3 velas encendidas';
+            if(lit===3){
+              setTimeout(function(){
+                txt.style.opacity='1';
+                revealWords(txt, {stagger:35});
+                markComplete('bendicion'); toast('¡Recuerdo desbloqueado! 🌸');
+              }, 400);
+            }
+          }
+        };
+      }
+      holdBtn._progress = 0; holdBtn._holding=false;
+      var tickFn = tick(unit, fill, holdBtn);
+      function press(u, hb, tf){ return function(e){ if(u.classList.contains('lit')) return; hb._holding=true; hb._timer = setInterval(tf, 30); e.preventDefault(); }; }
+      function release(u, hb){ return function(){ if(u.classList.contains('lit')) return; hb._holding=false; clearInterval(hb._timer); hb._progress=0; fill.style.width='0%'; }; }
+      holdBtn.addEventListener('mousedown', press(unit, holdBtn, tickFn));
+      holdBtn.addEventListener('mouseup', release(unit, holdBtn));
+      holdBtn.addEventListener('mouseleave', release(unit, holdBtn));
+      holdBtn.addEventListener('touchstart', press(unit, holdBtn, tickFn), {passive:false});
+      holdBtn.addEventListener('touchend', release(unit, holdBtn));
+    }
+  };
+  function makeCandleUnit(lit){
+    var unit = document.createElement('div'); unit.className='candle-unit'+(lit?' lit':'');
+    var hold = document.createElement('button'); hold.className='candle-hold';
+    hold.innerHTML = '<div class="candle-flame"></div><div class="candle-body"></div>';
+    var prog = document.createElement('div'); prog.className='candle-progress';
+    prog.innerHTML = '<div class="candle-progress-fill"></div>';
+    unit.appendChild(hold); unit.appendChild(prog);
+    return unit;
+  }
+
+  /* ---------- 6. MENSAJE: connect dots ---------- */
+  var dotPositions = [ {x:130,y:20},{x:230,y:70},{x:190,y:170},{x:70,y:170},{x:30,y:70} ]; // rough heart-ish loop
+  builders.mensaje = function(){
+    if(completed.mensaje){
+      panelHeader('Desde mi corazón', 'Un mensaje solo para ti');
+      doneBadge(null, 'mensaje');
+      panelContent.appendChild(buildVoiceCard());
+      return;
+    }
+    panelHeader('Desde mi corazón', 'Un mensaje solo para ti', 'Toca los puntos en orden, del 1 al 5');
+    var wrap = document.createElement('div'); wrap.className='dots-wrap';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','dots-svg'); svg.setAttribute('viewBox','0 0 260 220');
+    wrap.appendChild(svg);
+    var next = 1;
+    var lines = [];
+    for(var i=0;i<dotPositions.length;i++){
+      var db = document.createElement('button'); db.className='dot-btn'; db.textContent = (i+1);
+      db.style.left = (dotPositions[i].x/260*100)+'%'; db.style.top = (dotPositions[i].y/220*100)+'%';
+      (function(idx, el){
+        el.addEventListener('click', function(){
+          if(idx+1 === next){
+            el.classList.add('done');
+            if(idx>0){
+              var a=dotPositions[idx-1], b=dotPositions[idx];
+              var line = document.createElementNS('http://www.w3.org/2000/svg','path');
+              line.setAttribute('class','dot-line');
+              line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y);
+              svg.appendChild(line);
+              setTimeout(function(){ line.classList.add('in'); }, 20);
+            }
+            next++;
+            if(next>dotPositions.length){
+              var a2=dotPositions[dotPositions.length-1], b2=dotPositions[0];
+              var closeLine = document.createElementNS('http://www.w3.org/2000/svg','path');
+              closeLine.setAttribute('class','dot-line');
+              closeLine.setAttribute('d','M '+a2.x+' '+a2.y+' L '+b2.x+' '+b2.y);
+              svg.appendChild(closeLine);
+              setTimeout(function(){ closeLine.classList.add('in'); }, 20);
+              setTimeout(function(){
+                wrap.style.transition = 'max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease';
+                wrap.style.maxHeight = wrap.offsetHeight+'px';
+                void wrap.offsetHeight;
+                wrap.style.maxHeight = '0px';
+                wrap.style.opacity = '0';
+                wrap.style.marginBottom = '0';
+                var vc = buildVoiceCard();
+                panelContent.appendChild(vc);
+                markComplete('mensaje'); toast('¡Recuerdo desbloqueado! 🌸');
+              }, 500);
+            }
+          } else {
+            el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong');
+          }
+        });
+      })(i, db);
+      wrap.appendChild(db);
+    }
+    panelContent.appendChild(wrap);
+  };
+  function buildVoiceCard(){
+    var card = document.createElement('div'); card.className='voice-card';
+    card.innerHTML = '<div class="video-frame" id="video-frame">'+
+        '<div class="video-placeholder" id="video-placeholder">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="6" width="14" height="12" rx="2"></rect><path d="M16.5 10l5-3v10l-5-3z"></path></svg>'+
+          '<p id="voice-text">Un mensaje en video... muy pronto aquí.</p>'+
+          '<a href="mensaje.mp4" target="_blank" id="video-fallback-link" style="display:none;">Abrir el video directamente ↗</a>'+
+        '</div>'+
+        '<video id="voice-video" controls playsinline style="display:none;">'+
+          '<source src="mensaje.mp4" type="video/mp4">'+
+          '<source src="mensaje.mov" type="video/quicktime">'+
+        '</video>'+
+      '</div>';
+    setTimeout(function(){
+      var video = card.querySelector('#voice-video');
+      var placeholder = card.querySelector('#video-placeholder');
+      video.addEventListener('error', function(){
+        video.style.display='none';
+        var code = video.error ? video.error.code : 'desconocido';
+        var msgs = {1:'carga abortada', 2:'error de red', 3:'no se pudo decodificar (posible códec no soportado, ej. HEVC)', 4:'formato/fuente no soportada'};
+        console.error('[mensaje.mp4] Falló al cargar. Código:', code, '-', msgs[code] || 'razón desconocida');
+        var fallback = card.querySelector('#video-fallback-link');
+        if(fallback) fallback.style.display = 'inline-block';
+      }, true);
+      video.addEventListener('loadedmetadata', function(){
+        video.style.display='block';
+        placeholder.style.display='none';
+      });
+    }, 30);
+    return card;
+  }
+
+  /* ---------- 7. REGALO ---------- */
+  builders.regalo = function(){
+    var ready = nodes.slice(0,-1).every(function(nn){ return completed[nn.id]; });
+    if(!ready){
+      panelHeader('Y por último', 'El regalo final', '');
+      var msg = document.createElement('p'); msg.className='gift-locked-msg';
+      msg.textContent = 'Este regalo se abrirá cuando hayas descubierto las otras 6 sorpresas del jardín.';
+      panelContent.appendChild(msg);
+      return;
+    }
+    if(completed.regalo){
+      panelHeader('Y por último', 'Un pequeño regalo', '');
+      doneBadge(null, 'regalo');
+      buildGiftFlow(true);
+      return;
+    }
+    panelHeader('Y por último', 'Un pequeño regalo, solo para ti', 'Desliza el moño para desatarlo, luego toca la caja');
+    buildGiftFlow(false);
+  };
+  function buildGiftFlow(alreadyDone){
+    var ribbonWrap = document.createElement('div'); ribbonWrap.className='ribbon-wrap';
+    var ribbon = document.createElement('div'); ribbon.className='ribbon'+(alreadyDone?' untied':'');
+    ribbon.innerHTML = '<svg viewBox="0 0 220 50" width="100%"><rect x="0" y="18" width="220" height="14" fill="#F4C468"></rect><circle cx="60" cy="25" r="16" fill="#F2597A"></circle><circle cx="100" cy="25" r="16" fill="#F2597A"></circle><circle cx="80" cy="25" r="9" fill="#B33F5E"></circle></svg>';
+    ribbonWrap.appendChild(ribbon);
+    var giftWrap = document.createElement('div'); giftWrap.id='gift-svg-wrap';
+    giftWrap.innerHTML = '<svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">'+
+      '<g class="glow-burst"><circle cx="140" cy="150" r="90" fill="#F4C468" opacity="0.35"></circle></g>'+
+      '<rect x="70" y="120" width="140" height="90" rx="6" fill="#F2597A"></rect>'+
+      '<rect x="70" y="120" width="140" height="14" fill="#B33F5E"></rect>'+
+      '<rect x="130" y="120" width="20" height="90" fill="#F4C468"></rect>'+
+      '<g class="lid"><rect x="60" y="95" width="160" height="30" rx="6" fill="#B33F5E"></rect><rect x="130" y="95" width="20" height="30" fill="#F4C468"></rect></g>'+
+      '</svg>'+
+      '<div class="tap-hint" id="gift-tap-hint">'+(alreadyDone?'Toca la caja':'Primero desliza el moño')+'</div>';
+    var messageEl = document.createElement('div'); messageEl.id='gift-message';
+    messageEl.innerHTML = '<p class="gift-line">Este regalo es pequeño... pero ojalá pudiera envolver todo lo que siento por ti.</p>'+
+      '<p class="gift-line">Gracias por ser mi ejemplo, mi refugio y mi persona favorita en el mundo entero.</p>'+
+      '<p class="gift-line">Pero espera... en esta cajita te tengo una sorpresa más.</p>'+
+      '<button class="finale-continue" id="finale-continue-btn">Ver mi sorpresa 🎁</button>';
+    panelContent.appendChild(ribbonWrap);
+    panelContent.appendChild(giftWrap);
+    panelContent.appendChild(messageEl);
+    var continueBtn = messageEl.querySelector('#finale-continue-btn');
+    continueBtn.addEventListener('click', showGrandFinale);
+
+    var boxOpenAllowed = alreadyDone;
+    if(alreadyDone){
+      giftWrap.classList.add('open');
+      messageEl.classList.add('show');
+      continueBtn.classList.add('show');
+    } else {
+      var dragging=false, startX=0;
+      function untieRibbon(){
+        if(ribbon.classList.contains('untied')) return;
+        ribbon.classList.add('untied');
+        ribbon.style.transition='transform 0.5s ease, opacity 0.5s ease';
+        ribbon.style.transform='translateX(260px) rotate(40deg)';
+        ribbon.style.opacity='0';
+        boxOpenAllowed = true;
+        document.getElementById('gift-tap-hint').textContent = 'Toca la caja para abrirla';
+      }
+      function ribbonDown(e){
+        if(ribbon.classList.contains('untied')) return;
+        dragging = true; startX = e.clientX;
+        try{ ribbon.setPointerCapture(e.pointerId); }catch(err){}
+      }
+      function ribbonMove(e){
+        if(!dragging) return;
+        var dx = e.clientX-startX;
+        ribbon.style.transform = 'translateX('+dx+'px) rotate('+(dx/6)+'deg)';
+        ribbon.style.opacity = Math.max(0, 1-Math.abs(dx)/160);
+        if(Math.abs(dx) > 130) untieRibbon();
+      }
+      function ribbonUp(){
+        if(!dragging) return;
+        dragging = false;
+        if(!ribbon.classList.contains('untied')){ ribbon.style.transform=''; ribbon.style.opacity='1'; }
+      }
+      ribbon.style.touchAction = 'none';
+      ribbon.addEventListener('pointerdown', ribbonDown);
+      ribbon.addEventListener('pointermove', ribbonMove);
+      ribbon.addEventListener('pointerup', ribbonUp);
+      ribbon.addEventListener('pointercancel', ribbonUp);
+    }
+    giftWrap.addEventListener('click', function(){
+      if(!boxOpenAllowed || giftWrap.classList.contains('open')) return;
+      giftWrap.classList.add('open');
+      setTimeout(function(){
+        messageEl.classList.add('show');
+        celebrate();
+        markComplete('regalo');
+        var lines = messageEl.querySelectorAll('.gift-line');
+        lines.forEach(function(ln, i){ setTimeout(function(){ revealWords(ln, {stagger:28}); }, i*250); });
+        setTimeout(function(){ continueBtn.classList.add('show'); }, lines.length*250+400);
+      }, 500);
+    });
+    if(!alreadyDone){
+      
+    }
+  }
+
+  /* ---------- royal letter intro ---------- */
+  var gateVideo = document.getElementById('gate-video');
+  function armVideo(vid){
+    var shown = false;
+    function show(){ if(shown) return; shown = true; vid.classList.add('ready'); }
+    vid.addEventListener('loadeddata', show);
+    vid.addEventListener('canplay', show);
+    vid.addEventListener('playing', show);
+    vid.addEventListener('error', function(){ vid.style.display='none'; }, true);
+    setTimeout(function(){ if(vid.readyState >= 2) show(); }, 900);
+  }
+  armVideo(gateVideo);
+  var hubVideo = document.getElementById('hub-video');
+  armVideo(hubVideo);
+
+  (function tryLoadQueenPhoto(){
+    var candidates = ['Mama-Reina.jpg', 'Mama-Reina.jpeg', 'Mama-Reina.png', 'mama-reina.jpg'];
+    var placeholder = document.getElementById('queen-photo-placeholder');
+    function attempt(i){
+      if(i >= candidates.length) return;
+      var img = new Image();
+      img.onload = function(){
+        var real = document.createElement('div');
+        real.className = 'photo-real-round';
+        var displayImg = document.createElement('img');
+        displayImg.src = candidates[i];
+        real.appendChild(displayImg);
+        placeholder.replaceWith(real);
+      };
+      img.onerror = function(){ attempt(i+1); };
+      img.src = candidates[i];
+    }
+    attempt(0);
+  })();
+
+  function typewriter(el, lines, speed, onDone){
+    el.innerHTML = '';
+    var cursor = document.createElement('span'); cursor.className = 'rt-cursor';
+    var lineIdx = 0, charIdx = 0;
+    function step(){
+      if(lineIdx >= lines.length){ cursor.remove(); if(onDone) onDone(); return; }
+      var lineText = lines[lineIdx];
+      var lineEl = el.querySelector('.rt-line[data-idx="'+lineIdx+'"]');
+      if(!lineEl){
+        lineEl = document.createElement('span'); lineEl.className = 'rt-line'; lineEl.dataset.idx = lineIdx;
+        el.appendChild(lineEl);
+      }
+      if(charIdx < lineText.length){
+        lineEl.appendChild(document.createTextNode(lineText[charIdx]));
+        lineEl.appendChild(cursor);
+        charIdx++;
+        setTimeout(step, speed + Math.random()*35);
+      } else {
+        lineIdx++; charIdx = 0;
+        setTimeout(step, 320);
+      }
+    }
+    step();
+  }
+
+  function runGateIntro(){
+    var crest = document.getElementById('gate-crest');
+    var photo = document.getElementById('queen-photo-wrap');
+    var card = document.getElementById('royal-card');
+    var roseEnterEl = document.getElementById('rose-enter');
+    setTimeout(function(){ crest.classList.add('in'); }, 200);
+    setTimeout(function(){ photo.classList.add('in'); }, 550);
+    setTimeout(function(){
+      card.classList.add('in');
+      setTimeout(function(){
+        typewriter(document.getElementById('royal-typewriter'), [
+          'Para la Reina de esta casa,',
+          'un jardín de rosas, preparado solo para ti.',
+          'Cada rosa esconde algo que quiero decirte.'
+        ], 32, function(){
+          document.getElementById('rt-signature').classList.add('show');
+          setTimeout(function(){ roseEnterEl.classList.add('show'); }, 400);
+        });
+      }, 500);
+    }, 1000);
+  }
+  runGateIntro();
+
+  /* ---------- init ---------- */
+  refreshHub();
+
+  function resetProgress(){
+    if(!confirm('¿Vivir todo el jardín de nuevo desde el principio? Esto borrará lo que ya descubriste.')) return;
+    closePanel();
+    completed = {};
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    document.querySelectorAll('.path-seg').forEach(function(seg){
+      var len = seg.getTotalLength();
+      seg.classList.remove('lit');
+      seg.style.transition = 'none';
+      seg.style.strokeDasharray = len;
+      seg.style.strokeDashoffset = len;
+      void seg.getBoundingClientRect();
+      seg.style.transition = '';
+    });
+    Array.prototype.slice.call(pathSvg.children).forEach(function(child){
+      if(!child.classList || !child.classList.contains('path-seg')) child.remove();
+    });
+    Object.keys(keepsakeEls).forEach(function(id){ keepsakeEls[id].classList.remove('filled','pop'); });
+    refreshHub();
+
+    // Reset the letter + rose bloom so the whole opening plays.
+    roseWrap.classList.remove('bloom');
+    document.getElementById('gate-hint').style.opacity = '';
+    document.getElementById('light-burst').classList.remove('fire');
+    document.getElementById('gate-crest').classList.remove('in');
+    document.getElementById('queen-photo-wrap').classList.remove('in');
+    document.getElementById('royal-card').classList.remove('in');
+    document.getElementById('royal-typewriter').innerHTML = '';
+    document.getElementById('rt-signature').classList.remove('show');
+    document.getElementById('rose-enter').classList.remove('show');
+    hubIntroPlayed = false;
+
+    document.getElementById('hub').classList.remove('show');
+    hideGrandFinaleInstant();
+    document.getElementById('gate').classList.remove('hidden');
+    window.scrollTo(0, 0);
+    setTimeout(runGateIntro, 300);
+  }
+  document.getElementById('reset-link').addEventListener('click', resetProgress);
+
+  function goToHub(){
+    closePanel();
+    hideGrandFinaleInstant();
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('hub').classList.add('show');
+  }
+  document.getElementById('back-to-letter-link').addEventListener('click', function(){
+    closePanel();
+    hideGrandFinaleInstant();
+    document.getElementById('hub').classList.remove('show');
+    document.getElementById('gate').classList.remove('hidden');
+    window.scrollTo(0, 0);
+    var card = document.getElementById('royal-card');
+    card.classList.remove('letter-pulse'); void card.offsetWidth; card.classList.add('letter-pulse');
+  });
+
+  var roseWrap = document.getElementById('rose-wrap');
+  roseWrap.addEventListener('click', function(){
+    if(roseWrap.classList.contains('bloom')){
+      
+      goToHub();
+      return;
+    }
+    roseWrap.classList.add('bloom');
+    document.getElementById('gate-hint').style.opacity = '0';
+    setTimeout(function(){
+      var burst = document.getElementById('light-burst');
+      burst.classList.add('fire');
+      if(!reduced){ for(var k=0;k<18;k++){ setTimeout(dropPetal, k*40); } }
+    }, 800);
+    setTimeout(function(){
+      goToHub();
+      setTimeout(runHubIntro, 400);
+    }, 1300);
+  });
+
+  var hubIntroPlayed = false;
+  function runHubIntro(){
+    if(hubIntroPlayed) return;
+    hubIntroPlayed = true;
+    var eyebrow = document.getElementById('hub-eyebrow');
+    var subEl = document.getElementById('hub-sub');
+    var subText = subEl.textContent;
+    subEl.textContent = '';
+    subEl.style.opacity = '1';
+    eyebrow.style.opacity = '0';
+    eyebrow.style.transition = 'opacity 0.7s ease';
+    setTimeout(function(){ eyebrow.style.opacity = '1'; }, 150);
+    typewriter(document.getElementById('hub-title'), ['Camina y descubre'], 45, function(){
+      subEl.textContent = subText;
+      revealWords(subEl, {stagger:35});
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
