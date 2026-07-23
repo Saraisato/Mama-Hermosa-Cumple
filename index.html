@@ -576,7 +576,7 @@
     { label:'Tu Ternura', text:'Con solo un abrazo tuyo, todo se siente más tranquilo. Tu ternura es un refugio para toda la familia.' }
   ];
   var galleryCaps = [
-    'Ese postre que no cambiarías por nada',
+    'Una vida hermosa que siempre merece celebrarse',
     'Un corazón hecho a mano, para ti',
     'Rosas tan bonitas como tu sonrisa',
     'Tú y yo, un día cualquiera vuelto especial',
@@ -643,7 +643,7 @@
     path.setAttribute('data-after', nodes[n].id);
     pathSvg.appendChild(path);
   }
-  // prep each segment for a hand-drawn reveal: hidden by default, instantly shown if already completed
+  // prep each segment for a hand-drawn reveal...
   document.querySelectorAll('.path-seg').forEach(function(seg){
     var len = seg.getTotalLength();
     var afterId = seg.getAttribute('data-after');
@@ -957,7 +957,7 @@
       origLeft = rect.left; origTop = rect.top;
       offsetX = e.clientX - rect.left;
       offsetY = e.clientY - rect.top;
-      
+     
       if(stamp.parentElement !== overlay){
         overlay.appendChild(stamp);
         stamp.style.zIndex = '50';
@@ -1343,7 +1343,7 @@
   }
 
   /* ---------- 6. MENSAJE: connect dots ---------- */
-  var dotPositions = [ {x:130,y:20},{x:230,y:70},{x:190,y:170},{x:70,y:170},{x:30,y:70} ]; // rough heart-ish loop
+  var dotPositions = [ {x:130,y:20},{x:230,y:70},{x:190,y:170},{x:70,y:170},{x:30,y:70} ]; 
   builders.mensaje = function(){
     if(completed.mensaje){
       panelHeader('Desde mi corazón', 'Un mensaje solo para ti');
@@ -1529,7 +1529,7 @@
       }, 500);
     });
     if(!alreadyDone){
-      
+
     }
   }
 
@@ -1639,7 +1639,7 @@
     Object.keys(keepsakeEls).forEach(function(id){ keepsakeEls[id].classList.remove('filled','pop'); });
     refreshHub();
 
-    // Reset the letter + rose bloom so the whole opening plays.
+    // Reset the letter + rose bloom so the whole opening plays again.
     roseWrap.classList.remove('bloom');
     document.getElementById('gate-hint').style.opacity = '';
     document.getElementById('light-burst').classList.remove('fire');
@@ -1715,5 +1715,5 @@
 })();
 </script>
 
-</body>
-</html>
+    </body>
+  </html>
